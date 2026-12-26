@@ -1,0 +1,53 @@
+<div class="arktl-config-root">
+  <div class="form-group">
+    <label>{{localize "ARKTL.Common.Name"}}</label>
+    <input type="text" name="name" value="{{tl.name}}" maxlength="120" required>
+  </div>
+  <div class="form-group stacked">
+    <label>{{localize "ARKTL.Config.Description"}}</label>
+    <textarea name="description" rows="3">{{tl.description}}</textarea>
+  </div>
+  <div class="form-group">
+    <label class="arktl-check"><input type="checkbox" name="visible" {{#if tl.visible}}checked{{/if}}> {{localize "ARKTL.Config.Visible"}}</label>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ARKTL.Config.Color"}}</label>
+    <input type="color" name="color" value="{{tl.color}}">
+  </div>
+  <div class="form-group">
+    <label>{{localize "ARKTL.Config.LineStyle"}}</label>
+    <select name="lineStyle">{{#each lineStyles}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ARKTL.Config.DotShape"}}</label>
+    <select name="dotShape">{{#each dotShapes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "ARKTL.Config.SortMode"}}</label>
+    <select name="sortMode">{{#each sortModes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </div>
+  <p class="hint">{{localize "ARKTL.Config.SortModeHint"}}</p>
+  <div class="form-group">
+    <label class="arktl-check"><input type="checkbox" name="showEras" {{#if tl.showEras}}checked{{/if}}> {{localize "ARKTL.Config.ShowEras"}}</label>
+  </div>
+
+  <fieldset>
+    <legend>{{localize "ARKTL.Config.Permissions"}}</legend>
+    <p class="hint">{{localize "ARKTL.Config.PermissionsHint"}}</p>
+    {{#each players}}
+    <div class="form-group">
+      <label><span class="arktl-user-dot" style="background: {{color}};"></span> {{name}}</label>
+      <select name="perm.{{id}}">
+        {{#each ../modes}}<option value="{{value}}" {{#if (arktlEq value ../mode)}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    {{else}}
+    <p class="hint">{{localize "ARKTL.Config.NoPlayers"}}</p>
+    {{/each}}
+  </fieldset>
+
+  <footer class="arktl-form-footer">
+    <button type="button" class="arktl-btn" data-action="cancel">{{localize "ARKTL.Common.Cancel"}}</button>
+    <button type="submit" class="arktl-btn arktl-primary"><i class="fa-solid fa-floppy-disk"></i> {{localize "ARKTL.Common.Save"}}</button>
+  </footer>
+</div>

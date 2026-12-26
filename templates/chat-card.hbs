@@ -1,0 +1,15 @@
+<div class="arkhron-timeline arktl-chat-card" style="{{ev.accentStyle}}">
+  {{#if timelineName}}<div class="arktl-chat-tl"><i class="fa-solid fa-timeline"></i> {{timelineName}}</div>{{/if}}
+  {{#if ev.displayImg}}{{#unless ev.imgIsVideo}}<img class="arktl-chat-img" src="{{ev.displayImg}}" alt="" style="{{#unless ev.isMysteryImg}}{{ev.focusStyle}}{{/unless}}">{{/unless}}{{/if}}
+  <div class="arktl-chat-head">
+    {{#if ev.icon}}<i class="{{ev.icon}} arktl-chat-icon"></i>{{/if}}
+    <div>
+      {{#if ev.displayDate}}<div class="arktl-card-date">{{ev.displayDate}}</div>{{/if}}
+      <h3>{{#if ev.displayTitle}}{{ev.displayTitle}}{{else}}???{{/if}}</h3>
+    </div>
+  </div>
+  {{#if ev.tags.length}}<div class="arktl-card-tags">{{#each ev.tags}}<span class="arktl-chip" style="{{style}}">{{#if icon}}<i class="{{icon}}"></i> {{/if}}{{label}}</span>{{/each}}</div>{{/if}}
+  {{#if ev.isMysteryText}}<p class="arktl-mystery-text">{{localize "ARKTL.Viewer.MysteryText"}}</p>
+  {{else if ev.descriptionHTML}}<div class="arktl-chat-desc">{{{ev.descriptionHTML}}}</div>{{/if}}
+  {{#if ev.linkHTML}}<p class="arktl-chat-link"><i class="fa-solid fa-book-open"></i> {{{ev.linkHTML}}}</p>{{/if}}
+</div>

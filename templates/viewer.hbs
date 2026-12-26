@@ -1,0 +1,78 @@
+<div class="arktl-viewer-root">
+  {{#if timeline}}
+  <header class="arktl-viewer-bar">
+    {{#if timelines.[1]}}
+    <select name="timeline" class="arktl-tl-select">
+      {{#each timelines}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+    </select>
+    {{else}}
+    <h2 class="arktl-viewer-title">{{timeline.name}}</h2>
+    {{/if}}
+    <div class="arktl-filter-chips">
+      {{#each filterTags}}
+      <button type="button" class="arktl-chip arktl-chip-toggle {{#if active}}active{{/if}}" data-action="toggleTag" data-tag-id="{{id}}" style="--arktl-chip: {{color}};">
+        {{#if icon}}<i class="{{icon}}"></i>{{/if}} {{label}}
+      </button>
+      {{/each}}
+    </div>
+    <div class="arktl-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="search" value="{{search}}" placeholder="{{localize 'ARKTL.Viewer.Search'}}" autocomplete="off">
+    </div>
+    <button type="button" class="arktl-icon-btn" data-action="clearFilters" data-tooltip="{{localize 'ARKTL.Viewer.ClearFilters'}}"><i class="fa-solid fa-filter-circle-xmark"></i></button>
+    <button type="button" class="arktl-icon-btn" data-action="scrollStart" data-tooltip="{{localize 'ARKTL.Viewer.Start'}}"><i class="fa-solid fa-backward-step"></i></button>
+    <button type="button" class="arktl-icon-btn" data-action="scrollEnd" data-tooltip="{{localize 'ARKTL.Viewer.End'}}"><i class="fa-solid fa-forward-step"></i></button>
+    {{#if isGM}}<button type="button" class="arktl-icon-btn" data-action="openManager" data-tooltip="{{localize 'ARKTL.Controls.Manage'}}"><i class="fa-solid fa-gear"></i></button>{{/if}}
+  </header>
+  {{#if timeline.description}}<p class="arktl-viewer-desc">{{timeline.description}}</p>{{/if}}
+
+  <div class="arktl-scroller">
+    <div class="arktl-track {{lineClass}} {{dotClass}}" style="width: {{trackWidth}}px; --arktl-line: {{lineColor}}; --arktl-slot: {{slotWidth}}px;">
+      {{#if eraLayer}}
+      <div class="arktl-era-layer" style="height: {{eraLayer.height}}px;">
+        {{#each eraLayer.items}}<div class="arktl-era-bar" style="{{style}}" data-tooltip="{{name}}"><span>{{name}}</span></div>{{/each}}
+      </div>
+      {{/if}}
+      <div class="arktl-lane">
+        <div class="arktl-line"></div>
+        {{#each events}}
+        <div class="arktl-slot arktl-{{side}} arktl-fx-{{effect}} {{#if filtered}}arktl-dim{{/if}} {{#if hidden}}arktl-is-hidden{{/if}}"
+             data-event-id="{{id}}" data-tags="{{arktlJoin tagIds ','}}" style="{{accentStyle}}"
+             data-search="{{arktlLower displayTitle}} {{arktlLower displayDate}} {{arktlLower description}}">
+          <article class="arktl-card">
+            {{#if displayImg}}
+            <div class="arktl-card-img" data-action="showImage">
+              {{#if imgIsVideo}}<video src="{{displayImg}}" muted autoplay loop playsinline style="{{focusStyle}}"></video>
+              {{else}}<img src="{{displayImg}}" alt="" loading="lazy" style="{{#unless isMysteryImg}}{{focusStyle}}{{/unless}}">{{/if}}
+            </div>
+            {{/if}}
+            <div class="arktl-card-body">
+              <div class="arktl-card-date">{{#if displayDate}}{{displayDate}}{{/if}}{{#if hidden}} <i class="fa-solid fa-eye-slash" data-tooltip="{{localize 'ARKTL.Viewer.HiddenGM'}}"></i>{{/if}}</div>
+              <h3 class="arktl-card-title" data-action="showDetails">{{#if displayTitle}}{{displayTitle}}{{else}}???{{/if}}</h3>
+              {{#if tags.length}}<div class="arktl-card-tags">{{#each tags}}<span class="arktl-chip" style="{{style}}">{{#if icon}}<i class="{{icon}}"></i> {{/if}}{{label}}</span>{{/each}}</div>{{/if}}
+              {{#if isMysteryText}}<div class="arktl-desc arktl-mystery-text">{{localize "ARKTL.Viewer.MysteryText"}}</div>
+              {{else if descriptionHTML}}<div class="arktl-desc">{{{descriptionHTML}}}</div>{{/if}}
+              <div class="arktl-card-actions">
+                <button type="button" class="arktl-icon-btn" data-action="showDetails" data-tooltip="{{localize 'ARKTL.Viewer.Details'}}"><i class="fa-solid fa-expand"></i></button>
+                {{#if link}}<button type="button" class="arktl-icon-btn" data-action="openLink" data-tooltip="{{linkName}}"><i class="fa-solid fa-book-open"></i></button>{{/if}}
+                {{#if ../isGM}}<button type="button" class="arktl-icon-btn" data-action="editEvent" data-tooltip="{{localize 'ARKTL.Common.Edit'}}"><i class="fa-solid fa-pen"></i></button>{{/if}}
+              </div>
+            </div>
+          </article>
+          <div class="arktl-stem"></div>
+          <div class="arktl-dot"><i class="{{#if icon}}{{icon}}{{else}}fa-solid fa-circle arktl-dot-plain{{/if}}"></i></div>
+        </div>
+        {{else}}
+        <p class="arktl-empty arktl-empty-track">{{localize "ARKTL.Viewer.NoEvents"}}</p>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <div class="arktl-welcome">
+    <i class="fa-solid fa-hourglass-half"></i>
+    <p>{{localize "ARKTL.Viewer.NothingVisible"}}</p>
+    {{#if isGM}}<button type="button" class="arktl-btn arktl-primary" data-action="openManager"><i class="fa-solid fa-gear"></i> {{localize "ARKTL.Controls.Manage"}}</button>{{/if}}
+  </div>
+  {{/if}}
+</div>

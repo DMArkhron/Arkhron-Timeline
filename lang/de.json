@@ -1,0 +1,280 @@
+{
+  "ARKTL": {
+    "Common": {
+      "Cancel": "Abbrechen",
+      "Close": "Schließen",
+      "Confirm": "Bestätigen",
+      "CopySuffix": " (Kopie)",
+      "Delete": "Löschen",
+      "Edit": "Bearbeiten",
+      "Name": "Name",
+      "None": "Keins",
+      "Remove": "Entfernen",
+      "Save": "Speichern"
+    },
+    "Chat": {
+      "HiddenTitle": "Verborgenes Ereignis",
+      "HiddenConfirm": "Dieses Ereignis ist vor den Spielern verborgen. Wenn du es im Chat postest, sehen es alle. Fortfahren?"
+    },
+    "Compat": {
+      "Title": "Arkhron Timeline · Kompatibilität",
+      "Foundry": "Foundry VTT",
+      "Profile": "Kompatibilitätsprofil",
+      "Module": "Modulversion",
+      "Calendar": "Weltkalender",
+      "Apis": "Erkannte APIs",
+      "Warnings": "Warnungen",
+      "Unsupported": "Nicht unterstützt"
+    },
+    "Config": {
+      "Title": "Konfigurieren",
+      "Description": "Beschreibung (oben im Betrachter angezeigt)",
+      "Visible": "Für alle Spieler sichtbar",
+      "Color": "Linienfarbe",
+      "LineStyle": "Linienstil",
+      "DotShape": "Form der Markierungen",
+      "SortMode": "Sortierung",
+      "SortModeHint": "Manuell: Du ziehst die Ereignisse. Chronologisch: sortiert nach den numerischen Datumsfeldern (Jahr, Monat, Tag, Stunde, Minute); sind sie leer, wird versucht, den Datumstext zu lesen.",
+      "ShowEras": "Epochen im Betrachter anzeigen",
+      "Permissions": "Berechtigungen pro Spieler",
+      "PermissionsHint": "Die Einzelauswahl hat Vorrang vor der allgemeinen Sichtbarkeit.",
+      "NoPlayers": "Keine Spieler in dieser Welt.",
+      "Perm": {
+        "default": "Standard (folgt der allgemeinen Sichtbarkeit)",
+        "show": "Kann immer sehen",
+        "hide": "Kann nie sehen"
+      }
+    },
+    "Controls": {
+      "Timeline": "Zeitleiste (Arkhron)",
+      "Manage": "Zeitleisten verwalten",
+      "Open": "Zeitleiste"
+    },
+    "DefaultTags": {
+      "Catastrophe": "Katastrophe",
+      "War": "Krieg",
+      "Politics": "Politik",
+      "Discovery": "Entdeckung",
+      "Magic": "Magie",
+      "Religion": "Religion",
+      "Birth": "Geburt",
+      "Death": "Tod",
+      "Session": "Sitzung"
+    },
+    "DotShape": {
+      "circle": "Kreis",
+      "diamond": "Raute",
+      "square": "Quadrat",
+      "hexagon": "Sechseck"
+    },
+    "LineStyle": {
+      "solid": "Durchgehend",
+      "dashed": "Gestrichelt",
+      "dotted": "Gepunktet",
+      "double": "Doppelt"
+    },
+    "SortMode": {
+      "manual": "Manuelle Reihenfolge",
+      "chronological": "Chronologische Reihenfolge"
+    },
+    "Effect": {
+      "none": "Keiner",
+      "glow": "Leuchten",
+      "pulse": "Pulsieren",
+      "float": "Schweben",
+      "shake": "Zittern"
+    },
+    "Editor": {
+      "TitleNew": "Neues Ereignis",
+      "TitleEdit": "Ereignis bearbeiten",
+      "Basics": "Ereignis",
+      "EventTitle": "Titel",
+      "TitlePlaceholder": "Z. B.: Der Fall des Turms von Vhalor",
+      "Untitled": "Ereignis ohne Titel",
+      "DateText": "Datum (wie angezeigt)",
+      "DatePlaceholder": "Z. B.: 12.03.1023, Jahr 1023 TZ, Zeitalter der Asche",
+      "ParseDate": "Numerische Felder aus dem Text ausfüllen",
+      "ParseFailed": "Im Text wurde kein Datum erkannt. Fülle die numerischen Felder von Hand aus.",
+      "SortDate": "Sortierdatum",
+      "Year": "Jahr",
+      "Month": "Monat",
+      "Day": "Tag",
+      "Hour": "Stunde",
+      "Minute": "Min",
+      "UseWorldTime": "Weltdatum",
+      "UseWorldTimeHint": "Verwendet das aktuelle Datum und die Uhrzeit des Weltkalenders",
+      "SortDateHint": "Optional. Wird für die chronologische Reihenfolge verwendet und wenn der Datumstext leer ist. Negative Jahre sind erlaubt.",
+      "Description": "Beschreibung",
+      "DescriptionPlaceholder": "Was ist passiert?",
+      "DescriptionHint": "Akzeptiert Foundry-Links wie @UUID[...]{Name}. Eine Leerzeile trennt Absätze.",
+      "Image": "Bild oder Video",
+      "ImagePath": "Dateipfad",
+      "PickImage": "Datei wählen",
+      "FocusHint": "Klicken, um den Fokuspunkt des Bildes auf der Karte festzulegen",
+      "Tags": "Schlagwörter",
+      "NoTags": "Noch keine Schlagwörter. Nutze die Schaltfläche Schlagwörter im Verwalter.",
+      "Look": "Aussehen",
+      "Icon": "Symbol der Markierung",
+      "IconHint": "(leer = Symbol des ersten Schlagworts)",
+      "Color": "Farbe",
+      "ColorHint": "Leer = Farbe des ersten Schlagworts oder der Zeitleiste.",
+      "CustomColor": "Eigene Farbe",
+      "Effect": "Effekt",
+      "Visibility": "Sichtbarkeit und Mysterium",
+      "Hidden": "Vor den Spielern verborgen",
+      "Mystery": "Mysterium-Modus",
+      "MysteryHint": "Mysterium-Modus: Die Spieler sehen, dass das Ereignis existiert, aber ohne die markierten Teile.",
+      "MysteryTitle": "Titel verbergen",
+      "MysteryText": "Beschreibung, Schlagwörter und Verknüpfung verbergen",
+      "MysteryImg": "Bild verbergen",
+      "MysteryDate": "Datum verbergen",
+      "Link": "Verknüpfung",
+      "LinkDrop": "Ziehe ein Journal, eine Seite, einen Akteur, einen Gegenstand, eine Szene oder eine Tabelle hierher"
+    },
+    "Eras": {
+      "Title": "Epochen",
+      "Hint": "Eine Epoche umfasst die Ereignisse zwischen dem gewählten Anfang und Ende und folgt ihnen beim Umsortieren. Bis zu {max} Epochen können sich überlappen.",
+      "Start": "Anfang",
+      "End": "Ende",
+      "Add": "Neue Epoche",
+      "NewName": "Neue Epoche",
+      "Empty": "Keine Epochen in dieser Zeitleiste.",
+      "NeedEvents": "Erstelle mindestens ein Ereignis, bevor du eine Epoche erstellst.",
+      "Incomplete": "Anfang oder Ende ist leer (das Ereignis wurde gelöscht). Diese Epoche wird nicht angezeigt.",
+      "Overflow": "Zu viele überlappende Epochen an dieser Stelle. Diese wird nicht angezeigt."
+    },
+    "IE": {
+      "Title": "Importieren / Exportieren",
+      "Export": "Exportieren",
+      "SelectAll": "Alle auswählen",
+      "ExportButton": "Auswahl exportieren",
+      "Exported": "{count} Zeitleiste(n) exportiert.",
+      "SelectOne": "Wähle mindestens eine Zeitleiste aus.",
+      "Import": "Importieren",
+      "ImportHint": "Akzeptiert Dateien, die von diesem Modul oder von Timeline Builder exportiert wurden.",
+      "ImportButton": "Importieren",
+      "Imported": "{count} Zeitleiste(n) importiert.",
+      "ReadError": "Die Datei konnte nicht gelesen werden.",
+      "InvalidFile": "Diese Datei sieht nicht wie ein Zeitleisten-Export aus.",
+      "Empty": "Die Datei enthält keine Zeitleisten.",
+      "FromFile": "Arkhron-Timeline-Datei",
+      "FromTB": "Timeline-Builder-Daten (umgewandelt)",
+      "TagsIncluded": "{count} Schlagwort/Schlagwörter enthalten",
+      "Conflict": "existiert bereits",
+      "ResNew": "Importieren",
+      "ResCopy": "Als Kopie importieren",
+      "ResReplace": "Vorhandene ersetzen",
+      "ResSkip": "Überspringen",
+      "CopySuffix": " (importiert)",
+      "FromTBButton": "Aus dem Timeline Builder dieser Welt übernehmen",
+      "TBError": "Die Timeline-Builder-Daten konnten nicht gelesen werden."
+    },
+    "Manager": {
+      "Title": "Arkhron Timeline · Verwalter",
+      "Timelines": "Zeitleisten",
+      "NewTimeline": "Neue Zeitleiste",
+      "NoTimelines": "Noch keine Zeitleisten.",
+      "HiddenCount": "Verborgene Ereignisse",
+      "Restricted": "Individuelle Berechtigungen festgelegt",
+      "VisibleToPlayers": "Für Spieler sichtbar (klicken zum Verbergen)",
+      "HiddenFromPlayers": "Vor Spielern verborgen (klicken zum Anzeigen)",
+      "Tags": "Schlagwörter",
+      "ImportExport": "Import/Export",
+      "Public": "Öffentlich",
+      "Private": "Privat",
+      "Configure": "Konfigurieren",
+      "Eras": "Epochen",
+      "View": "Ansehen",
+      "Broadcast": "Den Spielern zeigen",
+      "BroadcastHiddenConfirm": "„{name}“ ist verborgen. Sichtbar machen und den Spielern zeigen?",
+      "BroadcastDone": "„{name}“ für {count} Spieler geöffnet.",
+      "Duplicate": "Duplizieren",
+      "DeleteTimeline": "Zeitleiste löschen",
+      "DeleteTimelineConfirm": "„{name}“ und alle Ereignisse löschen? Das kann nicht rückgängig gemacht werden.",
+      "Search": "Ereignisse suchen…",
+      "ChronoHint": "Chronologische Reihenfolge: Ziehen ist deaktiviert",
+      "AddEvent": "Neues Ereignis",
+      "DragHint": "Zum Umsortieren ziehen",
+      "NoDate": "ohne Datum",
+      "WorldTimeFlag": "Datum aus der Weltzeit übernommen",
+      "MoveUp": "Nach oben",
+      "MoveDown": "Nach unten",
+      "ShowEvent": "Den Spielern zeigen",
+      "HideEvent": "Vor den Spielern verbergen",
+      "ToChat": "Im Chat posten",
+      "InsertAfter": "Ereignis danach einfügen",
+      "DeleteEvent": "Ereignis löschen",
+      "DeleteEventConfirm": "Das Ereignis „{name}“ löschen?",
+      "NoEvents": "Keine Ereignisse. Klicke auf Neues Ereignis.",
+      "Welcome": "Erstelle deine erste Zeitleiste: die Geschichte der Welt, einen Kampagnenbogen oder die Vergangenheit eines Charakters."
+    },
+    "Settings": {
+      "NewestFirst": {
+        "Name": "Neueste zuerst",
+        "Hint": "Zeigt die Ereignisse im Betrachter vom neuesten zum ältesten."
+      },
+      "JournalButtons": {
+        "Name": "Schaltflächen im Journalverzeichnis",
+        "Hint": "Zeigt die Zeitleisten-Schaltflächen oben im Journal-Tab."
+      },
+      "ControlButton": {
+        "Name": "Schaltfläche in den Szenensteuerungen",
+        "Hint": "Zeigt die Zeitleisten-Schaltfläche in den Notizen-Steuerungen (links)."
+      },
+      "MenuTags": {
+        "Name": "Schlagwörter",
+        "Label": "Schlagwörter verwalten",
+        "Hint": "Erstelle Schlagwörter mit Farbe und Symbol (Katastrophe, Krieg, Politik…)."
+      },
+      "MenuImportExport": {
+        "Name": "Importieren / Exportieren",
+        "Label": "Importieren / Exportieren",
+        "Hint": "JSON-Sicherung, Übertragung zwischen Welten und Migration aus Timeline Builder."
+      },
+      "MenuCompat": {
+        "Name": "Kompatibilität",
+        "Label": "Kompatibilitätsbericht",
+        "Hint": "Zeigt die erkannte Foundry-Version und welche APIs das Modul verwendet."
+      }
+    },
+    "Tags": {
+      "Title": "Schlagwörter",
+      "NewPlaceholder": "Name des neuen Schlagworts",
+      "Add": "Hinzufügen",
+      "Hint": "Schlagwörter gelten für alle Zeitleisten. Das Symbol erscheint auf der Markierung, wenn das Ereignis kein eigenes Symbol hat.",
+      "Icon": "Symbol",
+      "Uses": "Ereignisse mit diesem Schlagwort",
+      "Empty": "Keine Schlagwörter.",
+      "NeedLabel": "Gib einen Namen für das Schlagwort ein.",
+      "Duplicate": "Ein Schlagwort mit diesem Namen existiert bereits.",
+      "Delete": "Schlagwort löschen",
+      "DeleteConfirm": "„{name}“ löschen? Es wird aus allen Ereignissen entfernt."
+    },
+    "Viewer": {
+      "Title": "Zeitleiste",
+      "Search": "Suchen…",
+      "ClearFilters": "Filter zurücksetzen",
+      "Start": "Zum Anfang",
+      "End": "Zum Ende",
+      "HiddenGM": "Vor den Spielern verborgen",
+      "MysteryText": "Die Einzelheiten dieses Ereignisses sind noch ein Rätsel…",
+      "Details": "Details",
+      "NoEvents": "Keine Ereignisse zum Anzeigen.",
+      "NothingVisible": "Für dich ist noch keine Zeitleiste verfügbar."
+    },
+    "Warn": {
+      "GMOnly": "Nur der SL kann das tun.",
+      "LinkMissing": "Das verknüpfte Dokument existiert nicht mehr.",
+      "LinkNoPermission": "Du hast keine Berechtigung, das verknüpfte Dokument zu öffnen.",
+      "NoCalendar": "Diese Welt hat keinen verfügbaren Kalender.",
+      "DropJournal": "Lege ein Journal, eine Journalseite, einen Akteur, einen Gegenstand, eine Szene oder eine Tabelle ab.",
+      "TimelineMissing": "Diese Zeitleiste existiert nicht mehr.",
+      "Unsupported": "Arkhron Timeline benötigt Foundry VTT V13 oder neuer.",
+      "LargeData": "Die Zeitleistendaten umfassen bereits {size} MB. Bilder werden nur als Pfad gespeichert, aber sehr lange Beschreibungen summieren sich: Exportiere und teile alte Zeitleisten auf."
+    },
+    "Date": {
+      "DayMonthYear": "{day}. {month} {year}",
+      "MonthYear": "{month} {year}"
+    }
+  }
+}

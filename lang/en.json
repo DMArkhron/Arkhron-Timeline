@@ -1,0 +1,280 @@
+{
+  "ARKTL": {
+    "Common": {
+      "Cancel": "Cancel",
+      "Close": "Close",
+      "Confirm": "Confirm",
+      "CopySuffix": " (copy)",
+      "Delete": "Delete",
+      "Edit": "Edit",
+      "Name": "Name",
+      "None": "None",
+      "Remove": "Remove",
+      "Save": "Save"
+    },
+    "Chat": {
+      "HiddenTitle": "Hidden event",
+      "HiddenConfirm": "This event is hidden from players. Posting it to chat reveals it to everyone. Continue?"
+    },
+    "Compat": {
+      "Title": "Arkhron Timeline · Compatibility",
+      "Foundry": "Foundry VTT",
+      "Profile": "Compatibility profile",
+      "Module": "Module version",
+      "Calendar": "World calendar",
+      "Apis": "Detected APIs",
+      "Warnings": "Warnings",
+      "Unsupported": "Unsupported"
+    },
+    "Config": {
+      "Title": "Configure",
+      "Description": "Description (shown at the top of the viewer)",
+      "Visible": "Visible to all players",
+      "Color": "Line color",
+      "LineStyle": "Line style",
+      "DotShape": "Marker shape",
+      "SortMode": "Sorting",
+      "SortModeHint": "Manual: you drag events. Chronological: sorts by the numeric date fields (year, month, day, hour, minute); if empty, it tries to read the date text.",
+      "ShowEras": "Show eras in the viewer",
+      "Permissions": "Per-player permissions",
+      "PermissionsHint": "A per-player choice overrides general visibility.",
+      "NoPlayers": "No players in this world.",
+      "Perm": {
+        "default": "Default (follows general visibility)",
+        "show": "Always can see",
+        "hide": "Never can see"
+      }
+    },
+    "Controls": {
+      "Timeline": "Timeline (Arkhron)",
+      "Manage": "Manage timelines",
+      "Open": "Timeline"
+    },
+    "DefaultTags": {
+      "Catastrophe": "Catastrophe",
+      "War": "War",
+      "Politics": "Politics",
+      "Discovery": "Discovery",
+      "Magic": "Magic",
+      "Religion": "Religion",
+      "Birth": "Birth",
+      "Death": "Death",
+      "Session": "Session"
+    },
+    "DotShape": {
+      "circle": "Circle",
+      "diamond": "Diamond",
+      "square": "Square",
+      "hexagon": "Hexagon"
+    },
+    "LineStyle": {
+      "solid": "Solid",
+      "dashed": "Dashed",
+      "dotted": "Dotted",
+      "double": "Double"
+    },
+    "SortMode": {
+      "manual": "Manual order",
+      "chronological": "Chronological order"
+    },
+    "Effect": {
+      "none": "None",
+      "glow": "Glow",
+      "pulse": "Pulse",
+      "float": "Float",
+      "shake": "Shake"
+    },
+    "Editor": {
+      "TitleNew": "New event",
+      "TitleEdit": "Edit event",
+      "Basics": "Event",
+      "EventTitle": "Title",
+      "TitlePlaceholder": "E.g. The Fall of the Tower of Vhalor",
+      "Untitled": "Untitled event",
+      "DateText": "Date (as displayed)",
+      "DatePlaceholder": "E.g. 03/12/1023, Year 1023 DR, Age of Ashes",
+      "ParseDate": "Fill the numeric fields from the text",
+      "ParseFailed": "No date recognized in the text. Fill the numeric fields by hand.",
+      "SortDate": "Sort date",
+      "Year": "Year",
+      "Month": "Month",
+      "Day": "Day",
+      "Hour": "Hour",
+      "Minute": "Min",
+      "UseWorldTime": "World date",
+      "UseWorldTimeHint": "Uses the current date and time of the world calendar",
+      "SortDateHint": "Optional. Used for chronological order and when the date text is empty. Negative years are allowed.",
+      "Description": "Description",
+      "DescriptionPlaceholder": "What happened?",
+      "DescriptionHint": "Accepts Foundry links such as @UUID[...]{name}. A blank line separates paragraphs.",
+      "Image": "Image or video",
+      "ImagePath": "File path",
+      "PickImage": "Pick file",
+      "FocusHint": "Click to set the image focus point on the card",
+      "Tags": "Tags",
+      "NoTags": "No tags yet. Use the Tags button in the manager.",
+      "Look": "Look",
+      "Icon": "Marker icon",
+      "IconHint": "(empty = first tag's icon)",
+      "Color": "Color",
+      "ColorHint": "Empty = first tag's or the timeline's color.",
+      "CustomColor": "Custom color",
+      "Effect": "Effect",
+      "Visibility": "Visibility and mystery",
+      "Hidden": "Hidden from players",
+      "Mystery": "Mystery mode",
+      "MysteryHint": "Mystery mode: players see the event exists, without the checked parts.",
+      "MysteryTitle": "Hide title",
+      "MysteryText": "Hide description, tags and link",
+      "MysteryImg": "Hide image",
+      "MysteryDate": "Hide date",
+      "Link": "Link",
+      "LinkDrop": "Drop a Journal, Page, Actor, Item, Scene or Table here"
+    },
+    "Eras": {
+      "Title": "Eras",
+      "Hint": "An era covers the events between the chosen start and end and follows them when you reorder. Up to {max} eras can overlap.",
+      "Start": "Start",
+      "End": "End",
+      "Add": "New era",
+      "NewName": "New era",
+      "Empty": "No eras in this timeline.",
+      "NeedEvents": "Create at least one event before creating an era.",
+      "Incomplete": "Start or end is empty (the event was deleted). This era is not shown.",
+      "Overflow": "Too many overlapping eras here. This one is not shown."
+    },
+    "IE": {
+      "Title": "Import / Export",
+      "Export": "Export",
+      "SelectAll": "Select all",
+      "ExportButton": "Export selected",
+      "Exported": "{count} timeline(s) exported.",
+      "SelectOne": "Select at least one timeline.",
+      "Import": "Import",
+      "ImportHint": "Accepts files exported by this module or by Timeline Builder.",
+      "ImportButton": "Import",
+      "Imported": "{count} timeline(s) imported.",
+      "ReadError": "Could not read the file.",
+      "InvalidFile": "This file doesn't look like a timeline export.",
+      "Empty": "The file has no timelines.",
+      "FromFile": "Arkhron Timeline file",
+      "FromTB": "Timeline Builder data (converted)",
+      "TagsIncluded": "{count} tag(s) included",
+      "Conflict": "already exists",
+      "ResNew": "Import",
+      "ResCopy": "Import as copy",
+      "ResReplace": "Replace existing",
+      "ResSkip": "Skip",
+      "CopySuffix": " (imported)",
+      "FromTBButton": "Bring from this world's Timeline Builder",
+      "TBError": "Could not read Timeline Builder data."
+    },
+    "Manager": {
+      "Title": "Arkhron Timeline · Manager",
+      "Timelines": "Timelines",
+      "NewTimeline": "New timeline",
+      "NoTimelines": "No timelines yet.",
+      "HiddenCount": "Hidden events",
+      "Restricted": "Per-player permissions set",
+      "VisibleToPlayers": "Visible to players (click to hide)",
+      "HiddenFromPlayers": "Hidden from players (click to show)",
+      "Tags": "Tags",
+      "ImportExport": "Import/Export",
+      "Public": "Public",
+      "Private": "Private",
+      "Configure": "Configure",
+      "Eras": "Eras",
+      "View": "View",
+      "Broadcast": "Show to players",
+      "BroadcastHiddenConfirm": "\"{name}\" is hidden. Make it visible and show it to players?",
+      "BroadcastDone": "\"{name}\" opened for {count} player(s).",
+      "Duplicate": "Duplicate",
+      "DeleteTimeline": "Delete timeline",
+      "DeleteTimelineConfirm": "Delete \"{name}\" and all its events? This cannot be undone.",
+      "Search": "Search events…",
+      "ChronoHint": "Chronological order: dragging is disabled",
+      "AddEvent": "New event",
+      "DragHint": "Drag to reorder",
+      "NoDate": "no date",
+      "WorldTimeFlag": "Date recorded from world time",
+      "MoveUp": "Move up",
+      "MoveDown": "Move down",
+      "ShowEvent": "Show to players",
+      "HideEvent": "Hide from players",
+      "ToChat": "Post to chat",
+      "InsertAfter": "Insert event after this one",
+      "DeleteEvent": "Delete event",
+      "DeleteEventConfirm": "Delete the event \"{name}\"?",
+      "NoEvents": "No events. Click New event.",
+      "Welcome": "Create your first timeline: world history, a campaign arc, or a character's past."
+    },
+    "Settings": {
+      "NewestFirst": {
+        "Name": "Newest first",
+        "Hint": "In the viewer, show events from newest to oldest."
+      },
+      "JournalButtons": {
+        "Name": "Journal directory buttons",
+        "Hint": "Shows timeline buttons at the top of the Journal tab."
+      },
+      "ControlButton": {
+        "Name": "Scene controls button",
+        "Hint": "Shows the timeline button in the Notes controls (left)."
+      },
+      "MenuTags": {
+        "Name": "Tags",
+        "Label": "Manage tags",
+        "Hint": "Create tags with color and icon (Catastrophe, War, Politics…)."
+      },
+      "MenuImportExport": {
+        "Name": "Import / Export",
+        "Label": "Import / Export",
+        "Hint": "JSON backup, transfer between worlds and migration from Timeline Builder."
+      },
+      "MenuCompat": {
+        "Name": "Compatibility",
+        "Label": "Compatibility report",
+        "Hint": "Shows the detected Foundry version and which APIs the module is using."
+      }
+    },
+    "Tags": {
+      "Title": "Tags",
+      "NewPlaceholder": "New tag name",
+      "Add": "Add",
+      "Hint": "Tags apply to every timeline. The icon appears on the event marker when the event has no icon of its own.",
+      "Icon": "Icon",
+      "Uses": "Events with this tag",
+      "Empty": "No tags.",
+      "NeedLabel": "Type a name for the tag.",
+      "Duplicate": "A tag with that name already exists.",
+      "Delete": "Delete tag",
+      "DeleteConfirm": "Delete \"{name}\"? It will be removed from every event."
+    },
+    "Viewer": {
+      "Title": "Timeline",
+      "Search": "Search…",
+      "ClearFilters": "Clear filters",
+      "Start": "Go to start",
+      "End": "Go to end",
+      "HiddenGM": "Hidden from players",
+      "MysteryText": "The details of this event are still a mystery…",
+      "Details": "Details",
+      "NoEvents": "No events to show.",
+      "NothingVisible": "No timeline is available to you yet."
+    },
+    "Warn": {
+      "GMOnly": "Only the GM can do that.",
+      "LinkMissing": "The linked document no longer exists.",
+      "LinkNoPermission": "You don't have permission to open the linked document.",
+      "NoCalendar": "This world has no calendar available.",
+      "DropJournal": "Drop a Journal, Journal Page, Actor, Item, Scene or Table.",
+      "TimelineMissing": "This timeline no longer exists.",
+      "Unsupported": "Arkhron Timeline requires Foundry VTT V13 or newer.",
+      "LargeData": "Timeline data now totals {size} MB. Images are stored as paths only, but very long descriptions add up: consider exporting and splitting old timelines."
+    },
+    "Date": {
+      "DayMonthYear": "{month} {day}, {year}",
+      "MonthYear": "{month} {year}"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<div class="arktl-tags-root">
+  <div class="arktl-tag-create">
+    <input type="text" name="newLabel" maxlength="60" placeholder="{{localize 'ARKTL.Tags.NewPlaceholder'}}">
+    <input type="color" name="newColor" value="#c9a227">
+    <button type="button" class="arktl-btn arktl-primary" data-action="addTag"><i class="fa-solid fa-plus"></i> {{localize "ARKTL.Tags.Add"}}</button>
+  </div>
+  <p class="hint">{{localize "ARKTL.Tags.Hint"}}</p>
+  <ol class="arktl-tag-list">
+    {{#each tags}}
+    <li class="arktl-tag-row" data-tag-id="{{id}}">
+      <div class="arktl-tag-line">
+        <span class="arktl-chip arktl-tag-preview" style="{{style}}"><i class="{{#if icon}}{{icon}}{{else}}fa-solid fa-tag{{/if}}"></i></span>
+        <button type="button" class="arktl-btn" data-action="openIcons"><i class="fa-solid fa-icons"></i> {{localize "ARKTL.Tags.Icon"}}</button>
+        <input type="text" name="label" value="{{label}}" maxlength="60">
+        <input type="color" name="color" value="{{color}}">
+        <span class="arktl-tag-uses" data-tooltip="{{localize 'ARKTL.Tags.Uses'}}">{{uses}}</span>
+        <button type="button" class="arktl-icon-btn arktl-danger" data-action="deleteTag" data-tooltip="{{localize 'ARKTL.Common.Delete'}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{#if iconsOpen}}
+      <div class="arktl-icon-grid">
+        <button type="button" class="arktl-icon-cell" data-action="setIcon" data-icon="" data-tooltip="{{localize 'ARKTL.Common.None'}}"><i class="fa-solid fa-ban"></i></button>
+        {{#each ../icons}}<button type="button" class="arktl-icon-cell {{#if (arktlEq this ../icon)}}active{{/if}}" data-action="setIcon" data-icon="{{this}}"><i class="{{this}}"></i></button>{{/each}}
+      </div>
+      {{/if}}
+    </li>
+    {{else}}
+    <li class="arktl-empty">{{localize "ARKTL.Tags.Empty"}}</li>
+    {{/each}}
+  </ol>
+</div>

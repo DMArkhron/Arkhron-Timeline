@@ -1,0 +1,45 @@
+<div class="arktl-ie-root">
+  <fieldset>
+    <legend><i class="fa-solid fa-file-export"></i> {{localize "ARKTL.IE.Export"}}</legend>
+    {{#if timelines.length}}
+    <label class="arktl-check"><input type="checkbox" data-action="toggleAll"> <strong>{{localize "ARKTL.IE.SelectAll"}}</strong></label>
+    <ul class="arktl-ie-list">
+      {{#each timelines}}<li><label class="arktl-check"><input type="checkbox" class="arktl-export-check" value="{{id}}"> {{name}} <span class="hint">({{count}})</span></label></li>{{/each}}
+    </ul>
+    <button type="button" class="arktl-btn arktl-primary" data-action="exportSelected"><i class="fa-solid fa-download"></i> {{localize "ARKTL.IE.ExportButton"}}</button>
+    {{else}}<p class="hint">{{localize "ARKTL.Manager.NoTimelines"}}</p>{{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend><i class="fa-solid fa-file-import"></i> {{localize "ARKTL.IE.Import"}}</legend>
+    {{#if pending}}
+      <p>{{#if pending.isTB}}{{localize "ARKTL.IE.FromTB"}}{{else}}{{localize "ARKTL.IE.FromFile"}}{{/if}} — {{localize "ARKTL.IE.TagsIncluded" count=pending.tagCount}}</p>
+      <ul class="arktl-ie-list">
+        {{#each pending.items}}
+        <li class="arktl-inline">
+          <span class="arktl-grow">{{name}} <span class="hint">({{count}})</span>{{#if conflict}} <span class="arktl-warn">{{localize "ARKTL.IE.Conflict"}}</span>{{/if}}</span>
+          <select name="res-{{id}}">
+            {{#if conflict}}
+            <option value="copy">{{localize "ARKTL.IE.ResCopy"}}</option>
+            <option value="replace">{{localize "ARKTL.IE.ResReplace"}}</option>
+            {{else}}
+            <option value="new">{{localize "ARKTL.IE.ResNew"}}</option>
+            {{/if}}
+            <option value="skip">{{localize "ARKTL.IE.ResSkip"}}</option>
+          </select>
+        </li>
+        {{/each}}
+      </ul>
+      <div class="arktl-inline">
+        <button type="button" class="arktl-btn" data-action="importCancel">{{localize "ARKTL.Common.Cancel"}}</button>
+        <button type="button" class="arktl-btn arktl-primary" data-action="importConfirm"><i class="fa-solid fa-check"></i> {{localize "ARKTL.IE.ImportButton"}}</button>
+      </div>
+    {{else}}
+      <input type="file" accept=".json,application/json">
+      <p class="hint">{{localize "ARKTL.IE.ImportHint"}}</p>
+      {{#if tbAvailable}}
+      <button type="button" class="arktl-btn" data-action="fromTimelineBuilder"><i class="fa-solid fa-right-left"></i> {{localize "ARKTL.IE.FromTBButton"}}</button>
+      {{/if}}
+    {{/if}}
+  </fieldset>
+</div>

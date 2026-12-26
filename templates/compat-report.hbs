@@ -1,0 +1,16 @@
+<div class="arktl-compat-root">
+  <table class="arktl-table">
+    <tr><th>{{localize "ARKTL.Compat.Foundry"}}</th><td>{{version}} (V{{generation}})</td></tr>
+    <tr><th>{{localize "ARKTL.Compat.Profile"}}</th><td><code>{{profile}}</code> {{#if supported}}<span class="arktl-badge arktl-badge-ok">OK</span>{{else}}<span class="arktl-badge arktl-badge-bad">{{localize "ARKTL.Compat.Unsupported"}}</span>{{/if}}</td></tr>
+    <tr><th>{{localize "ARKTL.Compat.Module"}}</th><td>{{moduleVersion}}</td></tr>
+    <tr><th>{{localize "ARKTL.Compat.Calendar"}}</th><td>{{calendar}}</td></tr>
+  </table>
+  <h3>{{localize "ARKTL.Compat.Apis"}}</h3>
+  <table class="arktl-table">
+    {{#each checks}}<tr><th>{{label}}</th><td>{{#if ok}}<i class="fa-solid fa-check arktl-ok"></i>{{else}}<i class="fa-solid fa-xmark arktl-warn"></i>{{/if}} <code>{{path}}</code></td></tr>{{/each}}
+  </table>
+  {{#if warnings.length}}
+  <h3>{{localize "ARKTL.Compat.Warnings"}}</h3>
+  <ul>{{#each warnings}}<li class="arktl-warn">{{this}}</li>{{/each}}</ul>
+  {{/if}}
+</div>

@@ -1,0 +1,102 @@
+<div class="arktl-manager-root">
+  <aside class="arktl-sidebar">
+    <header class="arktl-sidebar-head">
+      <h3><i class="fa-solid fa-timeline"></i> {{localize "ARKTL.Manager.Timelines"}}</h3>
+      <button type="button" class="arktl-btn arktl-primary" data-action="createTimeline" data-tooltip="{{localize 'ARKTL.Manager.NewTimeline'}}">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </header>
+    <ol class="arktl-tl-list">
+      {{#each timelines}}
+      <li class="arktl-tl-item {{#if active}}active{{/if}}" data-timeline-id="{{id}}" data-action="selectTimeline" style="--arktl-accent: {{color}};">
+        <span class="arktl-tl-name">{{name}}</span>
+        <span class="arktl-tl-meta">
+          {{total}}
+          {{#if hidden}}<i class="fa-solid fa-eye-slash" data-tooltip="{{localize 'ARKTL.Manager.HiddenCount'}}"></i>{{hidden}}{{/if}}
+          {{#if restricted}}<i class="fa-solid fa-user-lock" data-tooltip="{{localize 'ARKTL.Manager.Restricted'}}"></i>{{/if}}
+        </span>
+        <button type="button" class="arktl-icon-btn" data-action="toggleTimelineVisible"
+          data-tooltip="{{#if visible}}{{localize 'ARKTL.Manager.VisibleToPlayers'}}{{else}}{{localize 'ARKTL.Manager.HiddenFromPlayers'}}{{/if}}">
+          <i class="fa-solid {{#if visible}}fa-eye{{else}}fa-eye-slash arktl-muted{{/if}}"></i>
+        </button>
+      </li>
+      {{else}}
+      <li class="arktl-empty">{{localize "ARKTL.Manager.NoTimelines"}}</li>
+      {{/each}}
+    </ol>
+    <footer class="arktl-sidebar-foot">
+      <button type="button" class="arktl-btn" data-action="manageTags"><i class="fa-solid fa-tags"></i> {{localize "ARKTL.Manager.Tags"}}</button>
+      <button type="button" class="arktl-btn" data-action="importExport"><i class="fa-solid fa-file-import"></i> {{localize "ARKTL.Manager.ImportExport"}}</button>
+    </footer>
+  </aside>
+
+  <section class="arktl-main">
+    {{#if timeline}}
+    <header class="arktl-toolbar">
+      <h2 class="arktl-tl-title" style="--arktl-accent: {{timeline.color}};">{{timeline.name}}
+        {{#if timeline.visible}}<span class="arktl-badge arktl-badge-ok">{{localize "ARKTL.Manager.Public"}}</span>{{else}}<span class="arktl-badge">{{localize "ARKTL.Manager.Private"}}</span>{{/if}}
+        <span class="arktl-badge">{{localize (arktlConcat "ARKTL.SortMode." timeline.sortMode)}}</span>
+      </h2>
+      <div class="arktl-toolbar-buttons">
+        <button type="button" class="arktl-btn" data-action="configureTimeline"><i class="fa-solid fa-sliders"></i> {{localize "ARKTL.Manager.Configure"}}</button>
+        <button type="button" class="arktl-btn" data-action="manageEras"><i class="fa-solid fa-layer-group"></i> {{localize "ARKTL.Manager.Eras"}}{{#if brokenEras}} <i class="fa-solid fa-triangle-exclamation arktl-warn" data-tooltip="{{localize 'ARKTL.Eras.Incomplete'}}"></i>{{/if}}</button>
+        <button type="button" class="arktl-btn" data-action="openViewer"><i class="fa-solid fa-eye"></i> {{localize "ARKTL.Manager.View"}}</button>
+        <button type="button" class="arktl-btn" data-action="broadcast"><i class="fa-solid fa-tower-broadcast"></i> {{localize "ARKTL.Manager.Broadcast"}}</button>
+        <button type="button" class="arktl-icon-btn" data-action="duplicateTimeline" data-tooltip="{{localize 'ARKTL.Manager.Duplicate'}}"><i class="fa-solid fa-copy"></i></button>
+        <button type="button" class="arktl-icon-btn arktl-danger" data-action="deleteTimeline" data-tooltip="{{localize 'ARKTL.Manager.DeleteTimeline'}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </header>
+
+    <div class="arktl-subbar">
+      <div class="arktl-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" name="search" value="{{search}}" placeholder="{{localize 'ARKTL.Manager.Search'}}" autocomplete="off">
+        <button type="button" class="arktl-icon-btn" data-action="clearSearch"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      {{#unless manual}}<span class="arktl-hint"><i class="fa-solid fa-arrow-down-1-9"></i> {{localize "ARKTL.Manager.ChronoHint"}}</span>{{/unless}}
+      <button type="button" class="arktl-btn arktl-primary" data-action="addEvent"><i class="fa-solid fa-plus"></i> {{localize "ARKTL.Manager.AddEvent"}}</button>
+    </div>
+
+    <ol class="arktl-event-list">
+      {{#each events}}
+      <li class="arktl-event-row {{#if hidden}}arktl-is-hidden{{/if}}" data-event-id="{{id}}" style="{{accentStyle}}"
+          data-search="{{arktlLower title}} {{arktlLower displayDate}} {{arktlLower description}}{{#each tags}} {{arktlLower label}}{{/each}}">
+        <span class="arktl-era-rails">{{#each eraMarks}}<i style="background: {{color}};" data-tooltip="{{name}}"></i>{{/each}}</span>
+        {{#if ../manual}}<span class="arktl-drag" data-tooltip="{{localize 'ARKTL.Manager.DragHint'}}"><i class="fa-solid fa-grip-vertical"></i></span>{{/if}}
+        <span class="arktl-dot-mini"><i class="{{#if icon}}{{icon}}{{else}}fa-solid fa-circle{{/if}}"></i></span>
+        <span class="arktl-row-thumb">{{#if img}}{{#if imgIsVideo}}<i class="fa-solid fa-film"></i>{{else}}<img src="{{img}}" alt="" style="{{focusStyle}}">{{/if}}{{/if}}</span>
+        <span class="arktl-row-text">
+          <span class="arktl-row-date">{{#if displayDate}}{{displayDate}}{{else}}<em>{{localize "ARKTL.Manager.NoDate"}}</em>{{/if}}</span>
+          <span class="arktl-row-title">{{title}}</span>
+          <span class="arktl-row-tags">{{#each tags}}<span class="arktl-chip" style="{{style}}">{{#if icon}}<i class="{{icon}}"></i> {{/if}}{{label}}</span>{{/each}}</span>
+        </span>
+        <span class="arktl-row-flags">
+          {{#if hasMystery}}<i class="fa-solid fa-mask" data-tooltip="{{localize 'ARKTL.Editor.Mystery'}}"></i>{{/if}}
+          {{#if link}}<i class="fa-solid fa-book-open" data-tooltip="{{linkName}}"></i>{{/if}}
+          {{#if worldTime}}<i class="fa-solid fa-clock" data-tooltip="{{localize 'ARKTL.Manager.WorldTimeFlag'}}"></i>{{/if}}
+        </span>
+        <span class="arktl-row-actions">
+          {{#if ../manual}}
+          <button type="button" class="arktl-icon-btn" data-action="moveUp" data-tooltip="{{localize 'ARKTL.Manager.MoveUp'}}"><i class="fa-solid fa-chevron-up"></i></button>
+          <button type="button" class="arktl-icon-btn" data-action="moveDown" data-tooltip="{{localize 'ARKTL.Manager.MoveDown'}}"><i class="fa-solid fa-chevron-down"></i></button>
+          {{/if}}
+          <button type="button" class="arktl-icon-btn" data-action="toggleHidden" data-tooltip="{{#if hidden}}{{localize 'ARKTL.Manager.ShowEvent'}}{{else}}{{localize 'ARKTL.Manager.HideEvent'}}{{/if}}"><i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></button>
+          <button type="button" class="arktl-icon-btn" data-action="chatEvent" data-tooltip="{{localize 'ARKTL.Manager.ToChat'}}"><i class="fa-solid fa-comment"></i></button>
+          <button type="button" class="arktl-icon-btn" data-action="insertAfter" data-tooltip="{{localize 'ARKTL.Manager.InsertAfter'}}"><i class="fa-solid fa-square-plus"></i></button>
+          <button type="button" class="arktl-icon-btn" data-action="editEvent" data-tooltip="{{localize 'ARKTL.Common.Edit'}}"><i class="fa-solid fa-pen"></i></button>
+          <button type="button" class="arktl-icon-btn arktl-danger" data-action="deleteEvent" data-tooltip="{{localize 'ARKTL.Common.Delete'}}"><i class="fa-solid fa-trash"></i></button>
+        </span>
+      </li>
+      {{else}}
+      <li class="arktl-empty">{{localize "ARKTL.Manager.NoEvents"}}</li>
+      {{/each}}
+    </ol>
+    {{else}}
+    <div class="arktl-welcome">
+      <i class="fa-solid fa-timeline"></i>
+      <p>{{localize "ARKTL.Manager.Welcome"}}</p>
+      <button type="button" class="arktl-btn arktl-primary" data-action="createTimeline"><i class="fa-solid fa-plus"></i> {{localize "ARKTL.Manager.NewTimeline"}}</button>
+    </div>
+    {{/if}}
+  </section>
+</div>

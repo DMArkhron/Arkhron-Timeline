@@ -1,0 +1,37 @@
+<div class="arktl-eras-root">
+  {{#if missing}}
+  <p class="arktl-empty">{{localize "ARKTL.Warn.TimelineMissing"}}</p>
+  {{else}}
+  <p class="hint">{{localize "ARKTL.Eras.Hint" max=maxLanes}}</p>
+  <ol class="arktl-era-list">
+    {{#each eras}}
+    <li class="arktl-era-row {{#if incomplete}}arktl-broken{{/if}}" data-era-id="{{id}}">
+      <div class="arktl-inline">
+        <input type="color" data-field="color" value="{{#if color}}{{color}}{{else}}{{../tl.color}}{{/if}}">
+        <input type="text" data-field="name" value="{{name}}" maxlength="60">
+        <button type="button" class="arktl-icon-btn arktl-danger" data-action="deleteEra" data-tooltip="{{localize 'ARKTL.Common.Delete'}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      <div class="arktl-inline">
+        <label>{{localize "ARKTL.Eras.Start"}}</label>
+        <select data-field="startId">
+          <option value="">—</option>
+          {{#each startOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <label>{{localize "ARKTL.Eras.End"}}</label>
+        <select data-field="endId">
+          <option value="">—</option>
+          {{#each endOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+      {{#if incomplete}}<p class="arktl-warn"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "ARKTL.Eras.Incomplete"}}</p>{{/if}}
+      {{#if overflow}}<p class="arktl-warn"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "ARKTL.Eras.Overflow"}}</p>{{/if}}
+    </li>
+    {{else}}
+    <li class="arktl-empty">{{localize "ARKTL.Eras.Empty"}}</li>
+    {{/each}}
+  </ol>
+  <footer class="arktl-form-footer">
+    <button type="button" class="arktl-btn arktl-primary" data-action="addEra" {{#unless hasEvents}}disabled{{/unless}}><i class="fa-solid fa-plus"></i> {{localize "ARKTL.Eras.Add"}}</button>
+  </footer>
+  {{/if}}
+</div>

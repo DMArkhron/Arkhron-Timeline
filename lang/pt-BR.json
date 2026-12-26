@@ -1,0 +1,280 @@
+{
+  "ARKTL": {
+    "Common": {
+      "Cancel": "Cancelar",
+      "Close": "Fechar",
+      "Confirm": "Confirmar",
+      "CopySuffix": " (cópia)",
+      "Delete": "Excluir",
+      "Edit": "Editar",
+      "Name": "Nome",
+      "None": "Nenhum",
+      "Remove": "Remover",
+      "Save": "Salvar"
+    },
+    "Chat": {
+      "HiddenTitle": "Evento oculto",
+      "HiddenConfirm": "Este evento está oculto dos jogadores. Publicar no chat vai revelá-lo a todos. Continuar?"
+    },
+    "Compat": {
+      "Title": "Arkhron Timeline · Compatibilidade",
+      "Foundry": "Foundry VTT",
+      "Profile": "Perfil de compatibilidade",
+      "Module": "Versão do módulo",
+      "Calendar": "Calendário do mundo",
+      "Apis": "APIs detectadas",
+      "Warnings": "Avisos",
+      "Unsupported": "Não suportado"
+    },
+    "Config": {
+      "Title": "Configurar",
+      "Description": "Descrição (aparece no topo do visualizador)",
+      "Visible": "Visível para todos os jogadores",
+      "Color": "Cor da linha",
+      "LineStyle": "Estilo da linha",
+      "DotShape": "Formato dos marcadores",
+      "SortMode": "Ordenação",
+      "SortModeHint": "Manual: você arrasta os eventos. Cronológica: ordena pelos campos numéricos de data (ano, mês, dia, hora, minuto); se estiverem vazios, tenta ler o texto da data.",
+      "ShowEras": "Mostrar eras no visualizador",
+      "Permissions": "Permissões por jogador",
+      "PermissionsHint": "A escolha individual vence a visibilidade geral.",
+      "NoPlayers": "Nenhum jogador neste mundo.",
+      "Perm": {
+        "default": "Padrão (segue a visibilidade geral)",
+        "show": "Sempre pode ver",
+        "hide": "Nunca pode ver"
+      }
+    },
+    "Controls": {
+      "Timeline": "Linha do tempo (Arkhron)",
+      "Manage": "Gerenciar linhas do tempo",
+      "Open": "Linha do tempo"
+    },
+    "DefaultTags": {
+      "Catastrophe": "Catástrofe",
+      "War": "Guerra",
+      "Politics": "Política",
+      "Discovery": "Descoberta",
+      "Magic": "Magia",
+      "Religion": "Religião",
+      "Birth": "Nascimento",
+      "Death": "Morte",
+      "Session": "Sessão"
+    },
+    "DotShape": {
+      "circle": "Círculo",
+      "diamond": "Losango",
+      "square": "Quadrado",
+      "hexagon": "Hexágono"
+    },
+    "LineStyle": {
+      "solid": "Contínua",
+      "dashed": "Tracejada",
+      "dotted": "Pontilhada",
+      "double": "Dupla"
+    },
+    "SortMode": {
+      "manual": "Ordem manual",
+      "chronological": "Ordem cronológica"
+    },
+    "Effect": {
+      "none": "Nenhum",
+      "glow": "Brilho",
+      "pulse": "Pulsar",
+      "float": "Flutuar",
+      "shake": "Tremer"
+    },
+    "Editor": {
+      "TitleNew": "Novo evento",
+      "TitleEdit": "Editar evento",
+      "Basics": "Evento",
+      "EventTitle": "Título",
+      "TitlePlaceholder": "Ex.: A Queda da Torre de Vhalor",
+      "Untitled": "Evento sem título",
+      "DateText": "Data (como aparece)",
+      "DatePlaceholder": "Ex.: 12/03/1023, Ano 1023 DR, Era das Cinzas",
+      "ParseDate": "Preencher os campos numéricos a partir do texto",
+      "ParseFailed": "Não reconheci uma data no texto. Preencha os campos numéricos à mão.",
+      "SortDate": "Data para ordenar",
+      "Year": "Ano",
+      "Month": "Mês",
+      "Day": "Dia",
+      "Hour": "Hora",
+      "Minute": "Min",
+      "UseWorldTime": "Data do mundo",
+      "UseWorldTimeHint": "Usa a data e a hora atuais do calendário do mundo",
+      "SortDateHint": "Opcional. Usado na ordem cronológica e quando o texto da data está vazio. Anos negativos são aceitos.",
+      "Description": "Descrição",
+      "DescriptionPlaceholder": "O que aconteceu?",
+      "DescriptionHint": "Aceita links do Foundry, como @UUID[...]{nome}. Linha em branco separa parágrafos.",
+      "Image": "Imagem ou vídeo",
+      "ImagePath": "Caminho do arquivo",
+      "PickImage": "Escolher arquivo",
+      "FocusHint": "Clique para definir o ponto de foco da imagem no cartão",
+      "Tags": "Etiquetas",
+      "NoTags": "Nenhuma etiqueta criada. Use o botão Etiquetas no gerenciador.",
+      "Look": "Aparência",
+      "Icon": "Ícone do marcador",
+      "IconHint": "(vazio = ícone da primeira etiqueta)",
+      "Color": "Cor",
+      "ColorHint": "Vazio = cor da primeira etiqueta ou da linha do tempo.",
+      "CustomColor": "Cor personalizada",
+      "Effect": "Efeito",
+      "Visibility": "Visibilidade e mistério",
+      "Hidden": "Oculto dos jogadores",
+      "Mystery": "Modo mistério",
+      "MysteryHint": "Modo mistério: o jogador vê que o evento existe, mas sem as partes marcadas.",
+      "MysteryTitle": "Esconder título",
+      "MysteryText": "Esconder descrição, etiquetas e vínculo",
+      "MysteryImg": "Esconder imagem",
+      "MysteryDate": "Esconder data",
+      "Link": "Vínculo",
+      "LinkDrop": "Arraste aqui um Diário, Página, Ator, Item, Cena ou Tabela"
+    },
+    "Eras": {
+      "Title": "Eras",
+      "Hint": "Uma era cobre os eventos entre o início e o fim escolhidos e acompanha os eventos quando você os reordena. Até {max} eras podem se sobrepor.",
+      "Start": "Início",
+      "End": "Fim",
+      "Add": "Nova era",
+      "NewName": "Nova era",
+      "Empty": "Nenhuma era nesta linha do tempo.",
+      "NeedEvents": "Crie pelo menos um evento antes de criar uma era.",
+      "Incomplete": "Início ou fim vazio (o evento foi excluído). Esta era não aparece.",
+      "Overflow": "Muitas eras sobrepostas neste trecho. Esta não aparece."
+    },
+    "IE": {
+      "Title": "Importar / Exportar",
+      "Export": "Exportar",
+      "SelectAll": "Selecionar todas",
+      "ExportButton": "Exportar selecionadas",
+      "Exported": "{count} linha(s) do tempo exportada(s).",
+      "SelectOne": "Selecione pelo menos uma linha do tempo.",
+      "Import": "Importar",
+      "ImportHint": "Aceita arquivos exportados por este módulo ou pelo Timeline Builder.",
+      "ImportButton": "Importar",
+      "Imported": "{count} linha(s) do tempo importada(s).",
+      "ReadError": "Não foi possível ler o arquivo.",
+      "InvalidFile": "Este arquivo não parece uma exportação de linha do tempo.",
+      "Empty": "O arquivo não tem linhas do tempo.",
+      "FromFile": "Arquivo do Arkhron Timeline",
+      "FromTB": "Dados do Timeline Builder (convertidos)",
+      "TagsIncluded": "{count} etiqueta(s) incluída(s)",
+      "Conflict": "já existe",
+      "ResNew": "Importar",
+      "ResCopy": "Importar como cópia",
+      "ResReplace": "Substituir a existente",
+      "ResSkip": "Pular",
+      "CopySuffix": " (importada)",
+      "FromTBButton": "Trazer do Timeline Builder deste mundo",
+      "TBError": "Não foi possível ler os dados do Timeline Builder."
+    },
+    "Manager": {
+      "Title": "Arkhron Timeline · Gerenciador",
+      "Timelines": "Linhas do tempo",
+      "NewTimeline": "Nova linha do tempo",
+      "NoTimelines": "Nenhuma linha do tempo ainda.",
+      "HiddenCount": "Eventos ocultos",
+      "Restricted": "Permissões individuais definidas",
+      "VisibleToPlayers": "Visível para os jogadores (clique para ocultar)",
+      "HiddenFromPlayers": "Oculta dos jogadores (clique para mostrar)",
+      "Tags": "Etiquetas",
+      "ImportExport": "Importar/Exportar",
+      "Public": "Pública",
+      "Private": "Privada",
+      "Configure": "Configurar",
+      "Eras": "Eras",
+      "View": "Visualizar",
+      "Broadcast": "Mostrar aos jogadores",
+      "BroadcastHiddenConfirm": "\"{name}\" está oculta. Torná-la visível e mostrar aos jogadores?",
+      "BroadcastDone": "\"{name}\" aberta para {count} jogador(es).",
+      "Duplicate": "Duplicar",
+      "DeleteTimeline": "Excluir linha do tempo",
+      "DeleteTimelineConfirm": "Excluir \"{name}\" e todos os seus eventos? Não dá para desfazer.",
+      "Search": "Buscar eventos…",
+      "ChronoHint": "Ordem cronológica: arrastar está desativado",
+      "AddEvent": "Novo evento",
+      "DragHint": "Arraste para reordenar",
+      "NoDate": "sem data",
+      "WorldTimeFlag": "Data registrada a partir do tempo do mundo",
+      "MoveUp": "Subir",
+      "MoveDown": "Descer",
+      "ShowEvent": "Mostrar aos jogadores",
+      "HideEvent": "Ocultar dos jogadores",
+      "ToChat": "Publicar no chat",
+      "InsertAfter": "Inserir evento depois deste",
+      "DeleteEvent": "Excluir evento",
+      "DeleteEventConfirm": "Excluir o evento \"{name}\"?",
+      "NoEvents": "Nenhum evento. Clique em Novo evento.",
+      "Welcome": "Crie sua primeira linha do tempo: a história do mundo, um arco da campanha ou o passado de um personagem."
+    },
+    "Settings": {
+      "NewestFirst": {
+        "Name": "Mais recentes primeiro",
+        "Hint": "No visualizador, mostra os eventos do mais recente para o mais antigo."
+      },
+      "JournalButtons": {
+        "Name": "Botões no diretório de Diários",
+        "Hint": "Mostra os botões da linha do tempo no topo da aba de Diários."
+      },
+      "ControlButton": {
+        "Name": "Botão nos controles de cena",
+        "Hint": "Mostra o botão da linha do tempo nos controles de Notas (à esquerda)."
+      },
+      "MenuTags": {
+        "Name": "Etiquetas",
+        "Label": "Gerenciar etiquetas",
+        "Hint": "Crie etiquetas com cor e ícone (Catástrofe, Guerra, Política…)."
+      },
+      "MenuImportExport": {
+        "Name": "Importar / Exportar",
+        "Label": "Importar / Exportar",
+        "Hint": "Backup em JSON, transferência entre mundos e migração do Timeline Builder."
+      },
+      "MenuCompat": {
+        "Name": "Compatibilidade",
+        "Label": "Relatório de compatibilidade",
+        "Hint": "Mostra a versão do Foundry detectada e quais APIs o módulo está usando."
+      }
+    },
+    "Tags": {
+      "Title": "Etiquetas",
+      "NewPlaceholder": "Nome da nova etiqueta",
+      "Add": "Adicionar",
+      "Hint": "Etiquetas valem para todas as linhas do tempo. O ícone aparece no marcador do evento quando o evento não tem ícone próprio.",
+      "Icon": "Ícone",
+      "Uses": "Eventos com esta etiqueta",
+      "Empty": "Nenhuma etiqueta.",
+      "NeedLabel": "Digite um nome para a etiqueta.",
+      "Duplicate": "Já existe uma etiqueta com esse nome.",
+      "Delete": "Excluir etiqueta",
+      "DeleteConfirm": "Excluir \"{name}\"? Ela será removida de todos os eventos."
+    },
+    "Viewer": {
+      "Title": "Linha do tempo",
+      "Search": "Buscar…",
+      "ClearFilters": "Limpar filtros",
+      "Start": "Ir para o início",
+      "End": "Ir para o fim",
+      "HiddenGM": "Oculto dos jogadores",
+      "MysteryText": "Os detalhes deste evento ainda são um mistério…",
+      "Details": "Detalhes",
+      "NoEvents": "Nenhum evento para mostrar.",
+      "NothingVisible": "Nenhuma linha do tempo disponível para você ainda."
+    },
+    "Warn": {
+      "GMOnly": "Só o Mestre pode fazer isso.",
+      "LinkMissing": "O documento vinculado não existe mais.",
+      "LinkNoPermission": "Você não tem permissão para abrir o documento vinculado.",
+      "NoCalendar": "Este mundo não tem calendário disponível.",
+      "DropJournal": "Solte um Diário, Página de Diário, Ator, Item, Cena ou Tabela.",
+      "TimelineMissing": "Esta linha do tempo não existe mais.",
+      "Unsupported": "Arkhron Timeline requer Foundry VTT V13 ou mais novo.",
+      "LargeData": "Os dados das linhas do tempo já somam {size} MB. Imagens são salvas só como caminho, mas descrições muito longas pesam: considere exportar e dividir linhas do tempo antigas."
+    },
+    "Date": {
+      "DayMonthYear": "{day} de {month} de {year}",
+      "MonthYear": "{month} de {year}"
+    }
+  }
+}

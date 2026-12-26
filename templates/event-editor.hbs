@@ -1,0 +1,125 @@
+<div class="arktl-editor-root">
+  <div class="arktl-editor-body">
+    <fieldset>
+      <legend>{{localize "ARKTL.Editor.Basics"}}</legend>
+      <div class="form-group">
+        <label>{{localize "ARKTL.Editor.EventTitle"}}</label>
+        <input type="text" name="title" value="{{ev.title}}" maxlength="200" placeholder="{{localize 'ARKTL.Editor.TitlePlaceholder'}}" autofocus>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ARKTL.Editor.DateText"}}</label>
+        <div class="arktl-inline">
+          <input type="text" name="dateText" value="{{ev.dateText}}" maxlength="120" placeholder="{{localize 'ARKTL.Editor.DatePlaceholder'}}">
+          <button type="button" class="arktl-icon-btn" data-action="parseDate" data-tooltip="{{localize 'ARKTL.Editor.ParseDate'}}"><i class="fa-solid fa-wand-magic"></i></button>
+        </div>
+      </div>
+      <div class="form-group arktl-date-fields">
+        <label>{{localize "ARKTL.Editor.SortDate"}}</label>
+        <div class="arktl-inline">
+          <input type="number" name="year" value="{{ev.year}}" step="1" placeholder="{{localize 'ARKTL.Editor.Year'}}" data-tooltip="{{localize 'ARKTL.Editor.Year'}}">
+          <input type="number" name="month" value="{{ev.month}}" step="1" min="1" placeholder="{{localize 'ARKTL.Editor.Month'}}" data-tooltip="{{localize 'ARKTL.Editor.Month'}}">
+          <input type="number" name="day" value="{{ev.day}}" step="1" min="1" placeholder="{{localize 'ARKTL.Editor.Day'}}" data-tooltip="{{localize 'ARKTL.Editor.Day'}}">
+          <input type="number" name="hour" value="{{ev.hour}}" step="1" min="0" placeholder="{{localize 'ARKTL.Editor.Hour'}}" data-tooltip="{{localize 'ARKTL.Editor.Hour'}}">
+          <input type="number" name="minute" value="{{ev.minute}}" step="1" min="0" max="59" placeholder="{{localize 'ARKTL.Editor.Minute'}}" data-tooltip="{{localize 'ARKTL.Editor.Minute'}}">
+          {{#if hasCalendar}}<button type="button" class="arktl-btn" data-action="useWorldTime" data-tooltip="{{localize 'ARKTL.Editor.UseWorldTimeHint'}}"><i class="fa-solid fa-clock"></i> {{localize "ARKTL.Editor.UseWorldTime"}}</button>{{/if}}
+        </div>
+        <p class="hint">{{localize "ARKTL.Editor.SortDateHint"}}</p>
+        <input type="hidden" name="worldTime" value="{{ev.worldTime}}">
+      </div>
+      <div class="form-group stacked">
+        <label>{{localize "ARKTL.Editor.Description"}}</label>
+        <textarea name="description" rows="6" placeholder="{{localize 'ARKTL.Editor.DescriptionPlaceholder'}}">{{ev.description}}</textarea>
+        <p class="hint">{{localize "ARKTL.Editor.DescriptionHint"}}</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ARKTL.Editor.Image"}}</legend>
+      <div class="form-group">
+        <div class="arktl-inline">
+          <input type="text" name="img" value="{{ev.img}}" placeholder="{{localize 'ARKTL.Editor.ImagePath'}}">
+          <button type="button" class="arktl-icon-btn" data-action="pickImage" data-tooltip="{{localize 'ARKTL.Editor.PickImage'}}"><i class="fa-solid fa-file-image"></i></button>
+          {{#if ev.img}}<button type="button" class="arktl-icon-btn arktl-danger" data-action="clearImage" data-tooltip="{{localize 'ARKTL.Common.Remove'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+        </div>
+      </div>
+      {{#if ev.img}}
+      <div class="arktl-focus-area" data-tooltip="{{localize 'ARKTL.Editor.FocusHint'}}">
+        {{#if imgIsVideo}}<video src="{{ev.img}}" muted autoplay loop style="{{imgStyle}}"></video>{{else}}<img src="{{ev.img}}" alt="" style="{{imgStyle}}">{{/if}}
+        <span class="arktl-focus-dot" style="{{focusStyle}}"></span>
+      </div>
+      {{/if}}
+      <input type="hidden" name="imgFocus.x" value="{{ev.imgFocus.x}}">
+      <input type="hidden" name="imgFocus.y" value="{{ev.imgFocus.y}}">
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ARKTL.Editor.Tags"}}</legend>
+      <div class="arktl-chip-picker">
+        {{#each tags}}
+        <button type="button" class="arktl-chip arktl-chip-toggle {{#if active}}active{{/if}}" data-action="toggleTag" data-tag-id="{{id}}" style="--arktl-chip: {{color}};">
+          {{#if icon}}<i class="{{icon}}"></i>{{/if}} {{label}}
+        </button>
+        {{else}}
+        <p class="hint">{{localize "ARKTL.Editor.NoTags"}}</p>
+        {{/each}}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ARKTL.Editor.Look"}}</legend>
+      <div class="form-group stacked">
+        <label>{{localize "ARKTL.Editor.Icon"}} <span class="hint">{{localize "ARKTL.Editor.IconHint"}}</span></label>
+        <div class="arktl-icon-grid">
+          {{#each icons}}<button type="button" class="arktl-icon-cell {{#if active}}active{{/if}}" data-action="pickIcon" data-icon="{{icon}}"><i class="{{icon}}"></i></button>{{/each}}
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ARKTL.Editor.Color"}}</label>
+        <div class="arktl-palette">
+          {{#each palette}}<button type="button" class="arktl-swatch {{#if active}}active{{/if}}" data-action="pickColor" data-color="{{color}}" style="background: {{color}};"></button>{{/each}}
+          <input type="color" data-custom-color value="{{#if ev.color}}{{ev.color}}{{else}}#c9a227{{/if}}" data-tooltip="{{localize 'ARKTL.Editor.CustomColor'}}">
+          <input type="hidden" name="color" value="{{ev.color}}">
+        </div>
+        <p class="hint">{{localize "ARKTL.Editor.ColorHint"}}</p>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ARKTL.Editor.Effect"}}</label>
+        <select name="effect">
+          {{#each effects}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ARKTL.Editor.Visibility"}}</legend>
+      <div class="form-group">
+        <label class="arktl-check"><input type="checkbox" name="hidden" {{#if ev.hidden}}checked{{/if}}> {{localize "ARKTL.Editor.Hidden"}}</label>
+      </div>
+      <p class="hint">{{localize "ARKTL.Editor.MysteryHint"}}</p>
+      <div class="arktl-mystery-grid">
+        <label class="arktl-check"><input type="checkbox" name="mystery.title" {{#if ev.mystery.title}}checked{{/if}}> {{localize "ARKTL.Editor.MysteryTitle"}}</label>
+        <label class="arktl-check"><input type="checkbox" name="mystery.text" {{#if ev.mystery.text}}checked{{/if}}> {{localize "ARKTL.Editor.MysteryText"}}</label>
+        <label class="arktl-check"><input type="checkbox" name="mystery.img" {{#if ev.mystery.img}}checked{{/if}}> {{localize "ARKTL.Editor.MysteryImg"}}</label>
+        <label class="arktl-check"><input type="checkbox" name="mystery.date" {{#if ev.mystery.date}}checked{{/if}}> {{localize "ARKTL.Editor.MysteryDate"}}</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ARKTL.Editor.Link"}}</legend>
+      <div class="arktl-link-drop">
+        {{#if ev.link}}
+          <i class="fa-solid fa-book-open"></i>
+          {{#if linkMissing}}<span class="arktl-warn">{{localize "ARKTL.Warn.LinkMissing"}}</span>{{else}}<a data-action="openLink">{{linkName}}</a>{{/if}}
+          <button type="button" class="arktl-icon-btn arktl-danger" data-action="clearLink" data-tooltip="{{localize 'ARKTL.Common.Remove'}}"><i class="fa-solid fa-link-slash"></i></button>
+        {{else}}
+          <i class="fa-solid fa-hand-pointer"></i> {{localize "ARKTL.Editor.LinkDrop"}}
+        {{/if}}
+      </div>
+    </fieldset>
+  </div>
+
+  <footer class="arktl-form-footer">
+    <button type="button" class="arktl-btn" data-action="cancel"><i class="fa-solid fa-xmark"></i> {{localize "ARKTL.Common.Cancel"}}</button>
+    <button type="submit" class="arktl-btn arktl-primary"><i class="fa-solid fa-floppy-disk"></i> {{localize "ARKTL.Common.Save"}}</button>
+  </footer>
+</div>
