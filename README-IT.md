@@ -15,7 +15,10 @@ Linee temporali di campagna e di mondo. Registra guerre, catastrofi, nascite e s
 - Mostra una linea temporale sullo schermo di tutti in una volta o pubblica una scheda dell'evento in chat.
 - Collegamenti a diari, pagine, attori, oggetti, scene e tabelle.
 - Importazione/esportazione JSON e migrazione da Timeline Builder.
-- Interfaccia in sette lingue.
+- Filtri per era, zoom (Ctrl + rotella) e spaziatura in base al tempo.
+- Un clic invia gli eventi datati a Calendaria.
+- Trascina un diario nella descrizione per creare un link.
+- Interfaccia in sette lingue; ogni utente sceglie la sua nelle impostazioni del modulo (Language / Idioma / Язык).
 
 ## ⚙️ Compatibilità
 
@@ -29,7 +32,7 @@ In Foundry, apri **Moduli aggiuntivi → Installa modulo** e incolla questo URL 
 https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.json
 ```
 
-Installazione manuale: scarica lo [ZIP della 0.2.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.2.0/module.zip) ed estrailo in `Data/modules/arkhron-timeline`.
+Installazione manuale: scarica lo [ZIP della 0.3.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.3.0/module.zip) ed estrailo in `Data/modules/arkhron-timeline`.
 
 ## 🎮 Primi passi
 

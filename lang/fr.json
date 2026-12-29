@@ -106,7 +106,7 @@
       "SortDateHint": "Facultatif. Utilisé pour l'ordre chronologique et quand le texte de la date est vide. Les années négatives sont acceptées.",
       "Description": "Description",
       "DescriptionPlaceholder": "Que s'est-il passé ?",
-      "DescriptionHint": "Accepte les liens Foundry comme @UUID[...]{nom}. Une ligne vide sépare les paragraphes.",
+      "DescriptionHint": "Pour créer un lien cliquable dans le texte, faites glisser ici un Journal, un Acteur ou un Objet. Si vous sélectionnez un mot avant, il devient le nom du lien. Une ligne vide sépare les paragraphes.",
       "Image": "Image ou vidéo",
       "ImagePath": "Chemin du fichier",
       "PickImage": "Choisir un fichier",
@@ -260,7 +260,19 @@
       "MysteryText": "Les détails de cet événement restent un mystère…",
       "Details": "Détails",
       "NoEvents": "Aucun événement à afficher.",
-      "NothingVisible": "Aucune chronologie ne vous est encore accessible."
+      "NothingVisible": "Aucune chronologie ne vous est encore accessible.",
+      "Spacing": "Espacement",
+      "SpacingUniform": "Régulier",
+      "SpacingUniformHint": "Tous les événements à la même distance",
+      "SpacingTime": "Selon le temps",
+      "SpacingTimeHint": "La distance suit le temps entre les événements (date numérique). Les très grands sauts s'affichent ≈",
+      "ZoomHint": "Zoom (Ctrl + molette)",
+      "ZoomIn": "Zoom avant",
+      "ZoomOut": "Zoom arrière",
+      "ZoomReset": "Revenir à 100 %",
+      "FilterEras": "Ères",
+      "FilterTags": "Étiquettes",
+      "TimeBreak": "Grand saut dans le temps, raccourci"
     },
     "Warn": {
       "GMOnly": "Seul le MJ peut faire cela.",
@@ -275,6 +287,16 @@
     "Date": {
       "DayMonthYear": "{day} {month} {year}",
       "MonthYear": "{month} {year}"
+    },
+    "Calendaria": {
+      "Title": "Envoyer vers Calendaria",
+      "Button": "Calendaria",
+      "Hint": "Crée ou met à jour des notes Calendaria à partir des événements ayant une date numérique",
+      "Confirm": "Envoyer les événements de « {name} » vers Calendaria ? {ready} événement(s) avec une année seront envoyés ({linked} déjà envoyé(s) seront mis à jour). {skipped} sans année sont ignorés. Les événements cachés et les chronologies privées deviennent des notes cachées.",
+      "Done": "Calendaria : {created} créée(s), {updated} mise(s) à jour, {skipped} sans date, {failed} en erreur.",
+      "Error": "Impossible d'envoyer vers Calendaria. Consultez la console (F12).",
+      "Unavailable": "Calendaria n'est pas actif dans ce monde.",
+      "NothingToSend": "Aucun événement de cette chronologie n'a d'année renseignée."
     }
   }
 }

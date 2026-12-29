@@ -18,9 +18,11 @@ Use uma linha do tempo para a história do mundo, outra para cada arco da campan
 - 🔒 **Eventos ocultos e permissões por jogador** — Sempre vê, nunca vê ou segue a visibilidade geral.
 - 📡 **Mostrar aos jogadores** — Abre a linha do tempo na tela de todos de uma vez.
 - 💬 **Publicar no chat** — Envia um cartão do evento, já mascarado como o jogador o veria.
-- 🔗 **Vínculos** — Arraste um Diário, Página, Ator, Item, Cena ou Tabela para o evento.
+- 🔗 **Vínculos** — Arraste um Diário, Página, Ator, Item, Cena ou Tabela para o evento. Arrastado para a descrição, vira um link clicável no meio do texto.
+- 🔍 **Filtros, zoom e escala** — Filtre por era e por etiqueta, afaste o zoom para ver a linha inteira e escolha entre espaçamento uniforme ou proporcional ao tempo.
+- 📅 **Calendaria** — Um clique envia os eventos com data para o Calendaria. Enviar de novo atualiza as notas.
 - 🔁 **Importar e exportar** — Backup em JSON e migração do módulo Timeline Builder.
-- 🌐 **Sete idiomas na interface** — Português, inglês, espanhol, russo, alemão, francês e italiano.
+- 🌐 **Sete idiomas na interface** — Português, inglês, espanhol, russo, alemão, francês e italiano. Cada usuário escolhe o seu nas configurações do módulo.
 
 ## ⚙️ Compatibilidade
 
@@ -28,7 +30,7 @@ Use uma linha do tempo para a história do mundo, outra para cada arco da campan
 | --- | --- |
 | Foundry VTT | V13 e V14 (13.341 a 14.371) |
 | Sistema de jogo | Qualquer um |
-| Arkhron — Timeline | 0.2.0 |
+| Arkhron — Timeline | 0.3.0 |
 
 Ao iniciar, o módulo detecta a versão do Foundry e usa as APIs certas para a V13 ou para a V14. O relatório fica em **Configurar opções → Arkhron - Timeline → Relatório de compatibilidade**.
 
@@ -45,7 +47,7 @@ https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.js
 
 ### Instalação manual
 
-1. Baixe o [ZIP da versão 0.2.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.2.0/module.zip).
+1. Baixe o [ZIP da versão 0.3.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.3.0/module.zip).
 2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-timeline`.
 3. Confira se o manifesto está em `Data/modules/arkhron-timeline/module.json`.
 4. Abra o Foundry e ative o módulo no mundo.
@@ -54,6 +56,7 @@ https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.js
 
 - Abra pelos botões no topo da aba **Diários** ou pelo botão **Linha do tempo (Arkhron)** nos controles de Notas.
 - Os controles da esquerda só funcionam com uma cena ativa. Sem cena, use os botões da aba Diários.
+- Para trocar o idioma, abra **Configurar opções → Arkhron - Timeline → Language / Idioma / Язык** e recarregue o mundo.
 - No gerenciador, crie uma linha do tempo e clique em **Novo evento**.
 - Ligue o olho ao lado do nome da linha do tempo para que os jogadores a vejam.
 

@@ -106,7 +106,7 @@
       "SortDateHint": "Opcional. Usado na ordem cronológica e quando o texto da data está vazio. Anos negativos são aceitos.",
       "Description": "Descrição",
       "DescriptionPlaceholder": "O que aconteceu?",
-      "DescriptionHint": "Aceita links do Foundry, como @UUID[...]{nome}. Linha em branco separa parágrafos.",
+      "DescriptionHint": "Para criar um link clicável no texto, arraste um Diário, Ator ou Item para cá. Se selecionar uma palavra antes, ela vira o nome do link. Linha em branco separa parágrafos.",
       "Image": "Imagem ou vídeo",
       "ImagePath": "Caminho do arquivo",
       "PickImage": "Escolher arquivo",
@@ -260,7 +260,19 @@
       "MysteryText": "Os detalhes deste evento ainda são um mistério…",
       "Details": "Detalhes",
       "NoEvents": "Nenhum evento para mostrar.",
-      "NothingVisible": "Nenhuma linha do tempo disponível para você ainda."
+      "NothingVisible": "Nenhuma linha do tempo disponível para você ainda.",
+      "Spacing": "Espaçamento",
+      "SpacingUniform": "Uniforme",
+      "SpacingUniformHint": "Todos os eventos à mesma distância",
+      "SpacingTime": "Por tempo",
+      "SpacingTimeHint": "A distância acompanha o tempo entre os eventos (usa a data numérica). Saltos muito grandes aparecem como ≈",
+      "ZoomHint": "Zoom (Ctrl + roda do mouse)",
+      "ZoomIn": "Aproximar",
+      "ZoomOut": "Afastar",
+      "ZoomReset": "Voltar a 100%",
+      "FilterEras": "Eras",
+      "FilterTags": "Etiquetas",
+      "TimeBreak": "Salto de tempo grande, encurtado"
     },
     "Warn": {
       "GMOnly": "Só o Mestre pode fazer isso.",
@@ -275,6 +287,16 @@
     "Date": {
       "DayMonthYear": "{day} de {month} de {year}",
       "MonthYear": "{month} de {year}"
+    },
+    "Calendaria": {
+      "Title": "Enviar ao Calendaria",
+      "Button": "Calendaria",
+      "Hint": "Cria ou atualiza notas no Calendaria com os eventos que têm data numérica",
+      "Confirm": "Enviar os eventos de \"{name}\" ao Calendaria? {ready} evento(s) com ano serão enviados ({linked} já enviado(s) antes serão atualizados). {skipped} sem ano ficam de fora. Eventos ocultos e linhas do tempo privadas viram notas ocultas.",
+      "Done": "Calendaria: {created} criada(s), {updated} atualizada(s), {skipped} sem data, {failed} com erro.",
+      "Error": "Não foi possível enviar ao Calendaria. Veja o console (F12).",
+      "Unavailable": "O Calendaria não está ativo neste mundo.",
+      "NothingToSend": "Nenhum evento desta linha do tempo tem ano preenchido."
     }
   }
 }

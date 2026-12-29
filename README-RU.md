@@ -15,7 +15,10 @@
 - Покажите хронологию на экранах всех игроков сразу или опубликуйте карточку события в чате.
 - Ссылки на журналы, страницы, актёров, предметы, сцены и таблицы.
 - Импорт и экспорт в JSON и миграция из Timeline Builder.
-- Интерфейс на семи языках.
+- Фильтры по эпохам, масштаб (Ctrl + колесо) и расстояние по времени.
+- Один щелчок отправляет события с датой в Calendaria.
+- Перетащите журнал в описание, чтобы создать ссылку.
+- Интерфейс на семи языках; каждый пользователь выбирает свой в настройках модуля (Language / Idioma / Язык).
 
 ## ⚙️ Совместимость
 
@@ -29,7 +32,7 @@ Foundry VTT V13 и V14 (с 13.341 по 14.371), любая игровая сис
 https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.json
 ```
 
-Ручная установка: скачайте [ZIP версии 0.2.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.2.0/module.zip) и распакуйте его в `Data/modules/arkhron-timeline`.
+Ручная установка: скачайте [ZIP версии 0.3.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.3.0/module.zip) и распакуйте его в `Data/modules/arkhron-timeline`.
 
 ## 🎮 Первые шаги
 

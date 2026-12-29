@@ -120,6 +120,7 @@ export function makeEvent(data = {}) {
       date: bool(m.date)
     },
     link: str(data.link, 300).trim(),
+    calendariaId: ID.test(data.calendariaId ?? "") ? data.calendariaId : "",
     sort: intOrNull(data.sort) ?? 0
   };
 }
@@ -253,6 +254,59 @@ export function formatEventDate(e, { monthNames = [], yearLabel = "", formats = 
   }
   if (e.hour != null) out += ` ${pad(e.hour)}:${pad(e.minute ?? 0)}`;
   return out;
+}
+
+// ── Espaçamento proporcional ao tempo ───────────────────────────────────────
+
+/** Valor numérico aproximado do momento do evento (em "dias"), ou null sem ano. */
+export function timeValue(e) {
+  if (!e || e.isMysteryDate) return null;
+  const [y, m, d, h, min] = chronoKey(e);
+  if (y === Number.MAX_SAFE_INTEGER) return null;
+  return y * 372 + Math.max(0, m - 1) * 31 + Math.max(0, d - 1) + h / 24 + min / 1440;
+}
+
+/**
+ * Posições horizontais (px) dos eventos já na ordem de exibição.
+ * - "uniform": todos à mesma distância (`slot`).
+ * - "time": a distância cresce com o tempo decorrido, em escala logarítmica, para a
+ *   linha não ficar gigantesca: intervalo mediano = 1 slot; intervalo zero = `minFactor`;
+ *   no máximo `maxFactor`. Intervalos cortados viram uma "quebra" (marcador ≈ na linha).
+ *   Eventos sem data (ou com data em mistério) ficam a 1 slot do anterior.
+ * Retorna { xs, width, breaks }.
+ */
+export function computePositions(events, { mode = "uniform", slot = 240, minFactor = 0.55, maxFactor = 4 } = {}) {
+  const n = events.length;
+  const uniform = () => ({ xs: events.map((_, i) => i * slot), width: Math.max(n, 1) * slot, breaks: [] });
+  if (mode !== "time" || n < 2) return uniform();
+
+  const t = events.map(timeValue);
+  const deltas = [];
+  let last = null;
+  for (const v of t) {
+    if (v === null) continue;
+    if (last !== null && Math.abs(v - last) > 0) deltas.push(Math.abs(v - last));
+    last = v;
+  }
+  if (!deltas.length) return uniform();
+  const sorted = [...deltas].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+
+  const xs = [0];
+  const breaks = [];
+  let lastT = t[0];
+  for (let i = 1; i < n; i++) {
+    let gap = slot;
+    if (t[i] !== null && lastT !== null) {
+      const r = Math.abs(t[i] - lastT) / median;
+      const factor = minFactor + (1 - minFactor) * Math.log2(1 + r);
+      if (factor > maxFactor) breaks.push(xs[i - 1] + (maxFactor * slot) / 2 + slot / 2);
+      gap = slot * Math.min(maxFactor, Math.max(minFactor, factor));
+    }
+    xs.push(Math.round(xs[i - 1] + gap));
+    if (t[i] !== null) lastT = t[i];
+  }
+  return { xs, width: xs[n - 1] + slot, breaks };
 }
 
 // ── Visibilidade ────────────────────────────────────────────────────────────

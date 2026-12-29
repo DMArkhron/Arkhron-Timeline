@@ -15,7 +15,10 @@ Chronologies de campagne et de monde. Notez guerres, catastrophes, naissances et
 - Affichez une chronologie sur l'écran de tous les joueurs d'un coup, ou publiez une carte d'événement dans le chat.
 - Liens vers journaux, pages, acteurs, objets, scènes et tables.
 - Import/export JSON et migration depuis Timeline Builder.
-- Interface en sept langues.
+- Filtres par ère, zoom (Ctrl + molette) et espacement selon le temps.
+- Un clic envoie les événements datés vers Calendaria.
+- Glissez un journal dans la description pour créer un lien.
+- Interface en sept langues ; chaque utilisateur choisit la sienne dans les paramètres du module (Language / Idioma / Язык).
 
 ## ⚙️ Compatibilité
 
@@ -29,7 +32,7 @@ Dans Foundry, ouvrez **Modules complémentaires → Installer un module** et col
 https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.json
 ```
 
-Installation manuelle : téléchargez le [ZIP de la 0.2.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.2.0/module.zip) et extrayez-le dans `Data/modules/arkhron-timeline`.
+Installation manuelle : téléchargez le [ZIP de la 0.3.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.3.0/module.zip) et extrayez-le dans `Data/modules/arkhron-timeline`.
 
 ## 🎮 Premiers pas
 

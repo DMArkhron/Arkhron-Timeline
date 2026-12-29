@@ -41,6 +41,7 @@
         <button type="button" class="arktl-btn" data-action="configureTimeline"><i class="fa-solid fa-sliders"></i> {{localize "ARKTL.Manager.Configure"}}</button>
         <button type="button" class="arktl-btn" data-action="manageEras"><i class="fa-solid fa-layer-group"></i> {{localize "ARKTL.Manager.Eras"}}{{#if brokenEras}} <i class="fa-solid fa-triangle-exclamation arktl-warn" data-tooltip="{{localize 'ARKTL.Eras.Incomplete'}}"></i>{{/if}}</button>
         <button type="button" class="arktl-btn" data-action="openViewer"><i class="fa-solid fa-eye"></i> {{localize "ARKTL.Manager.View"}}</button>
+        {{#if calendaria}}<button type="button" class="arktl-btn" data-action="toCalendaria" data-tooltip="{{localize 'ARKTL.Calendaria.Hint'}}"><i class="fa-solid fa-calendar-plus"></i> {{localize "ARKTL.Calendaria.Button"}}</button>{{/if}}
         <button type="button" class="arktl-btn" data-action="broadcast"><i class="fa-solid fa-tower-broadcast"></i> {{localize "ARKTL.Manager.Broadcast"}}</button>
         <button type="button" class="arktl-icon-btn" data-action="duplicateTimeline" data-tooltip="{{localize 'ARKTL.Manager.Duplicate'}}"><i class="fa-solid fa-copy"></i></button>
         <button type="button" class="arktl-icon-btn arktl-danger" data-action="deleteTimeline" data-tooltip="{{localize 'ARKTL.Manager.DeleteTimeline'}}"><i class="fa-solid fa-trash"></i></button>

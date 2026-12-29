@@ -9,6 +9,8 @@ import { Compat } from "./compat.js";
 import { Store } from "./store.js";
 import { canUserSee, makeEvent } from "./logic.js";
 import { DATA_HOOK } from "./apps/base.js";
+import { CalendariaBridge } from "./calendaria.js";
+import { applyModuleLanguage, languageReady, registerLanguageSetting } from "./i18n.js";
 
 let managerApp = null;
 let viewerApp = null;
@@ -89,6 +91,12 @@ const API = {
     return Store.saveEvent(timelineId, makeEvent({ ...data, ...extra, tagIds, id: undefined }));
   },
 
+  /** Envia os eventos datados de uma linha do tempo para o Calendaria (cria ou atualiza notas). */
+  toCalendaria(timelineId) {
+    if (!game.user.isGM) return null;
+    return CalendariaBridge.exportTimeline(timelineId);
+  },
+
   /** Lista as linhas do tempo (id e nome) que o usuário atual pode ver. */
   list() {
     return Store.timelines().filter(t => canUserSee(t, game.user.id, game.user.isGM)).map(t => ({ id: t.id, name: t.name }));
@@ -108,6 +116,12 @@ Hooks.once("init", () => {
     type: Object,
     default: {},
     onChange: () => Hooks.callAll(DATA_HOOK)
+  });
+
+  registerLanguageSetting();
+
+  game.settings.register(MODULE_ID, SETTINGS.VIEWER_PREFS, {
+    scope: "client", config: false, type: Object, default: { zoom: 1, spacing: "uniform" }
   });
 
   game.settings.register(MODULE_ID, SETTINGS.VIEWER_SCROLL, {
@@ -156,6 +170,11 @@ Hooks.once("init", () => {
   registerHandlebarsHelpers();
 });
 
+// O idioma escolhido nas configurações do módulo vale mesmo com o Foundry em outro idioma.
+Hooks.once("i18nInit", () => {
+  if (Compat.supported) applyModuleLanguage();
+});
+
 Hooks.once("ready", async () => {
   if (!Compat.supported) {
     if (game.user.isGM) ui.notifications.error(game.i18n.localize("ARKTL.Warn.Unsupported"));
@@ -165,6 +184,7 @@ Hooks.once("ready", async () => {
   if (mod) mod.api = API;
   globalThis.ArkhronTimeline = API;
 
+  await languageReady();
   await Store.seedDefaults();
 
   game.socket.on(SOCKET_NAME, async (msg) => {
@@ -217,6 +237,7 @@ function registerHandlebarsHelpers() {
   Handlebars.registerHelper("arktlEq", (a, b) => a === b);
   Handlebars.registerHelper("arktlJoin", (list, sep) => (Array.isArray(list) ? list.join(typeof sep === "string" ? sep : ",") : ""));
   Handlebars.registerHelper("arktlConcat", (...args) => args.slice(0, -1).join(""));
+  Handlebars.registerHelper("arktlOr", (...args) => args.slice(0, -1).some(Boolean));
   Handlebars.registerHelper("arktlLower", (s) => String(s ?? "").toLowerCase());
 }
 

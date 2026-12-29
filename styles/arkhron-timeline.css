@@ -243,7 +243,8 @@
 
 .arktl-scroller { flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; user-select: none; }
 .arktl-scroller.arktl-grabbing { cursor: grabbing; }
-.arktl-track { position: relative; height: 100%; min-height: 460px; display: flex; flex-direction: column; padding: 8px 0 0; }
+.arktl-zoom-box { position: relative; height: 100%; min-height: 100%; }
+.arktl-track { position: absolute; top: 0; left: 0; min-height: 460px; display: flex; flex-direction: column; padding: 8px 0 0; box-sizing: border-box; transform-origin: 0 0; }
 .arktl-era-layer { position: relative; flex: 0 0 auto; margin: 4px 0 2px; }
 .arktl-era-bar {
   position: absolute; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
@@ -252,13 +253,14 @@
 }
 .arktl-era-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 10px; text-shadow: 0 1px 2px #000; }
 
-.arktl-lane { position: relative; flex: 1; display: flex; min-height: 0; }
+.arktl-lane { position: relative; flex: 1; min-height: 0; }
 .arktl-line { position: absolute; left: 0; right: 0; top: 50%; border-top: 3px solid var(--arktl-line); transform: translateY(-50%); opacity: .85; box-shadow: 0 0 12px color-mix(in srgb, var(--arktl-line) 50%, transparent); }
 .arktl-line-dashed .arktl-line { border-top-style: dashed; box-shadow: none; }
 .arktl-line-dotted .arktl-line { border-top-style: dotted; border-top-width: 4px; box-shadow: none; }
 .arktl-line-double .arktl-line { border-top-style: double; border-top-width: 7px; }
 
-.arktl-slot { position: relative; flex: 0 0 var(--arktl-slot); height: 100%; transition: opacity .2s, filter .2s; }
+.arktl-slot { position: absolute; top: 0; bottom: 0; width: var(--arktl-slot); transition: opacity .2s, filter .2s; }
+.arktl-break { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 1; padding: 0 6px; font-size: 18px; font-weight: 700; line-height: 1; color: var(--arktl-line); background: var(--arktl-bg); border-radius: 8px; cursor: help; }
 .arktl-slot.arktl-dim { opacity: .18; filter: grayscale(1); }
 .arktl-slot.arktl-is-hidden .arktl-card { outline: 1px dashed var(--arktl-muted); }
 
@@ -338,3 +340,24 @@
 /* Ajustes finos */
 .arkhron-timeline .form-group > label.arktl-check { flex: 1 1 auto; }
 .arktl-era-rails { min-width: 18px; justify-content: flex-start; }
+
+/* ── v0.3.0: filtros por era, zoom e espaçamento ───────────────────────── */
+
+.arktl-viewer-bar .arktl-spacer { flex: 1; }
+.arktl-filter-bar { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; padding: 6px 12px; border-bottom: 1px solid var(--arktl-border); background: rgba(0,0,0,.15); }
+.arktl-filter-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--arktl-muted); white-space: nowrap; }
+.arktl-filter-bar .arktl-filter-chips { flex: 0 1 auto; }
+.arkhron-timeline .arktl-chip-era { border-radius: 4px; border-left: 4px solid var(--arktl-chip); }
+
+.arkhron-timeline .arktl-segmented { display: inline-flex; border: 1px solid var(--arktl-border); border-radius: 6px; overflow: hidden; flex: 0 0 auto; }
+.arkhron-timeline .arktl-seg { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; width: auto; border: none; border-radius: 0; background: var(--arktl-bg-2); color: var(--arktl-muted); box-shadow: none; cursor: pointer; font-size: 12px; white-space: nowrap; }
+.arkhron-timeline .arktl-seg + .arktl-seg { border-left: 1px solid var(--arktl-border); }
+.arkhron-timeline .arktl-seg:hover { color: var(--arktl-text); }
+.arkhron-timeline .arktl-seg.active { background: color-mix(in srgb, var(--arktl-gold) 25%, var(--arktl-bg-3)); color: #fff; }
+
+.arkhron-timeline .arktl-zoom { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.arkhron-timeline .arktl-zoom-value { width: 48px; height: 28px; padding: 0; border: 1px solid var(--arktl-border); border-radius: 6px; background: var(--arktl-bg-2); color: var(--arktl-text); font-size: 12px; box-shadow: none; cursor: pointer; }
+.arkhron-timeline .arktl-icon-btn:disabled { opacity: .35; cursor: default; background: transparent; border-color: transparent; }
+
+/* Editor: área de descrição aceita soltar diários */
+.arkhron-timeline textarea.arktl-over { border-color: var(--arktl-gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--arktl-gold) 40%, transparent); }

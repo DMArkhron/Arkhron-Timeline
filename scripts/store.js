@@ -116,6 +116,7 @@ export const Store = {
         const newId = foundry.utils.randomID();
         idMap.set(e.id, newId);
         e.id = newId;
+        e.calendariaId = "";
       }
       for (const era of copy.eras) {
         era.id = foundry.utils.randomID();

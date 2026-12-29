@@ -8,6 +8,36 @@
     {{else}}
     <h2 class="arktl-viewer-title">{{timeline.name}}</h2>
     {{/if}}
+    <div class="arktl-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="search" value="{{search}}" placeholder="{{localize 'ARKTL.Viewer.Search'}}" autocomplete="off">
+    </div>
+    <span class="arktl-spacer"></span>
+    <div class="arktl-segmented" role="group" aria-label="{{localize 'ARKTL.Viewer.Spacing'}}">
+      <button type="button" class="arktl-seg {{#unless spacingTime}}active{{/unless}}" data-action="setSpacing" data-spacing="uniform" data-tooltip="{{localize 'ARKTL.Viewer.SpacingUniformHint'}}"><i class="fa-solid fa-grip-lines-vertical"></i> {{localize "ARKTL.Viewer.SpacingUniform"}}</button>
+      <button type="button" class="arktl-seg {{#if spacingTime}}active{{/if}}" data-action="setSpacing" data-spacing="time" data-tooltip="{{localize 'ARKTL.Viewer.SpacingTimeHint'}}"><i class="fa-solid fa-ruler-horizontal"></i> {{localize "ARKTL.Viewer.SpacingTime"}}</button>
+    </div>
+    <div class="arktl-zoom" data-tooltip="{{localize 'ARKTL.Viewer.ZoomHint'}}">
+      <button type="button" class="arktl-icon-btn" data-action="zoomOut" {{#unless canZoomOut}}disabled{{/unless}} aria-label="{{localize 'ARKTL.Viewer.ZoomOut'}}"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+      <button type="button" class="arktl-zoom-value" data-action="zoomReset" aria-label="{{localize 'ARKTL.Viewer.ZoomReset'}}">{{zoomPercent}}%</button>
+      <button type="button" class="arktl-icon-btn" data-action="zoomIn" {{#unless canZoomIn}}disabled{{/unless}} aria-label="{{localize 'ARKTL.Viewer.ZoomIn'}}"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+    </div>
+    <button type="button" class="arktl-icon-btn" data-action="scrollStart" data-tooltip="{{localize 'ARKTL.Viewer.Start'}}"><i class="fa-solid fa-backward-step"></i></button>
+    <button type="button" class="arktl-icon-btn" data-action="scrollEnd" data-tooltip="{{localize 'ARKTL.Viewer.End'}}"><i class="fa-solid fa-forward-step"></i></button>
+    {{#if isGM}}<button type="button" class="arktl-icon-btn" data-action="openManager" data-tooltip="{{localize 'ARKTL.Controls.Manage'}}"><i class="fa-solid fa-gear"></i></button>{{/if}}
+  </header>
+  {{#if (arktlOr filterTags.length filterEras.length)}}
+  <div class="arktl-filter-bar">
+    {{#if filterEras.length}}
+    <span class="arktl-filter-label"><i class="fa-solid fa-layer-group"></i> {{localize "ARKTL.Viewer.FilterEras"}}</span>
+    <div class="arktl-filter-chips">
+      {{#each filterEras}}
+      <button type="button" class="arktl-chip arktl-chip-toggle arktl-chip-era {{#if active}}active{{/if}}" data-action="toggleEra" data-era-id="{{id}}" style="--arktl-chip: {{color}};">{{name}}</button>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#if filterTags.length}}
+    <span class="arktl-filter-label"><i class="fa-solid fa-tags"></i> {{localize "ARKTL.Viewer.FilterTags"}}</span>
     <div class="arktl-filter-chips">
       {{#each filterTags}}
       <button type="button" class="arktl-chip arktl-chip-toggle {{#if active}}active{{/if}}" data-action="toggleTag" data-tag-id="{{id}}" style="--arktl-chip: {{color}};">
@@ -15,19 +45,15 @@
       </button>
       {{/each}}
     </div>
-    <div class="arktl-search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" name="search" value="{{search}}" placeholder="{{localize 'ARKTL.Viewer.Search'}}" autocomplete="off">
-    </div>
+    {{/if}}
     <button type="button" class="arktl-icon-btn" data-action="clearFilters" data-tooltip="{{localize 'ARKTL.Viewer.ClearFilters'}}"><i class="fa-solid fa-filter-circle-xmark"></i></button>
-    <button type="button" class="arktl-icon-btn" data-action="scrollStart" data-tooltip="{{localize 'ARKTL.Viewer.Start'}}"><i class="fa-solid fa-backward-step"></i></button>
-    <button type="button" class="arktl-icon-btn" data-action="scrollEnd" data-tooltip="{{localize 'ARKTL.Viewer.End'}}"><i class="fa-solid fa-forward-step"></i></button>
-    {{#if isGM}}<button type="button" class="arktl-icon-btn" data-action="openManager" data-tooltip="{{localize 'ARKTL.Controls.Manage'}}"><i class="fa-solid fa-gear"></i></button>{{/if}}
-  </header>
+  </div>
+  {{/if}}
   {{#if timeline.description}}<p class="arktl-viewer-desc">{{timeline.description}}</p>{{/if}}
 
   <div class="arktl-scroller">
-    <div class="arktl-track {{lineClass}} {{dotClass}}" style="width: {{trackWidth}}px; --arktl-line: {{lineColor}}; --arktl-slot: {{slotWidth}}px;">
+    <div class="arktl-zoom-box" style="width: {{zoomBoxWidth}}px;">
+    <div class="arktl-track {{lineClass}} {{dotClass}}" style="width: {{trackWidth}}px; height: calc(100% / {{zoom}}); transform: scale({{zoom}}); --arktl-line: {{lineColor}}; --arktl-slot: {{slotWidth}}px;">
       {{#if eraLayer}}
       <div class="arktl-era-layer" style="height: {{eraLayer.height}}px;">
         {{#each eraLayer.items}}<div class="arktl-era-bar" style="{{style}}" data-tooltip="{{name}}"><span>{{name}}</span></div>{{/each}}
@@ -35,9 +61,10 @@
       {{/if}}
       <div class="arktl-lane">
         <div class="arktl-line"></div>
+        {{#each breaks}}<span class="arktl-break" style="left: {{x}}px;" data-tooltip="{{localize 'ARKTL.Viewer.TimeBreak'}}">≈</span>{{/each}}
         {{#each events}}
         <div class="arktl-slot arktl-{{side}} arktl-fx-{{effect}} {{#if filtered}}arktl-dim{{/if}} {{#if hidden}}arktl-is-hidden{{/if}}"
-             data-event-id="{{id}}" data-tags="{{arktlJoin tagIds ','}}" style="{{accentStyle}}"
+             data-event-id="{{id}}" data-tags="{{arktlJoin tagIds ','}}" data-eras="{{arktlJoin eraIds ','}}" style="left: {{x}}px; {{accentStyle}}"
              data-search="{{arktlLower displayTitle}} {{arktlLower displayDate}} {{arktlLower description}}">
           <article class="arktl-card">
             {{#if displayImg}}
@@ -66,6 +93,7 @@
         <p class="arktl-empty arktl-empty-track">{{localize "ARKTL.Viewer.NoEvents"}}</p>
         {{/each}}
       </div>
+    </div>
     </div>
   </div>
   {{else}}

@@ -13,8 +13,13 @@ export const SETTINGS = Object.freeze({
   LAST_TIMELINE: "lastTimeline",
   JOURNAL_BUTTONS: "journalButtons",
   CONTROL_BUTTON: "controlButton",
-  NEWEST_FIRST: "newestFirst"
+  NEWEST_FIRST: "newestFirst",
+  LANGUAGE: "language",
+  VIEWER_PREFS: "viewerPrefs"
 });
+
+/** Níveis de zoom do visualizador. */
+export const ZOOM_LEVELS = [0.3, 0.4, 0.5, 0.65, 0.8, 1, 1.15];
 
 export const TEMPLATES = Object.freeze({
   MANAGER: `modules/${MODULE_ID}/templates/manager.hbs`,

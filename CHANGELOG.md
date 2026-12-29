@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Idioma do módulo nas configurações (Language / Idioma / Язык), como nos outros módulos Arkhron. Vale mesmo com o Foundry em outro idioma. "Auto" segue o Foundry.
+- Filtro por era no visualizador, junto com o filtro por etiqueta.
+- Zoom no visualizador: botões − / + e Ctrl + roda do mouse (30% a 115%).
+- Espaçamento "Por tempo": a distância entre os eventos acompanha o tempo decorrido, em escala compacta. Saltos muito grandes aparecem como ≈. O modo "Uniforme" continua disponível.
+- Enviar ao Calendaria: um clique cria notas no Calendaria com os eventos que têm data. Enviar de novo atualiza as notas, sem duplicar.
+- Links no texto: arraste um Diário, Ator ou Item para a descrição e ele vira um link clicável.
+
 ## 0.2.0
 
 - Interface em 7 idiomas: português, inglês, espanhol, francês, alemão, italiano e russo.

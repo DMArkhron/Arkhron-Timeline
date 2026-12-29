@@ -106,7 +106,7 @@
       "SortDateHint": "Optional. Wird für die chronologische Reihenfolge verwendet und wenn der Datumstext leer ist. Negative Jahre sind erlaubt.",
       "Description": "Beschreibung",
       "DescriptionPlaceholder": "Was ist passiert?",
-      "DescriptionHint": "Akzeptiert Foundry-Links wie @UUID[...]{Name}. Eine Leerzeile trennt Absätze.",
+      "DescriptionHint": "Für einen klickbaren Link im Text ziehe ein Journal, einen Akteur oder einen Gegenstand hierher. Markierst du vorher ein Wort, wird es zum Namen des Links. Eine Leerzeile trennt Absätze.",
       "Image": "Bild oder Video",
       "ImagePath": "Dateipfad",
       "PickImage": "Datei wählen",
@@ -260,7 +260,19 @@
       "MysteryText": "Die Einzelheiten dieses Ereignisses sind noch ein Rätsel…",
       "Details": "Details",
       "NoEvents": "Keine Ereignisse zum Anzeigen.",
-      "NothingVisible": "Für dich ist noch keine Zeitleiste verfügbar."
+      "NothingVisible": "Für dich ist noch keine Zeitleiste verfügbar.",
+      "Spacing": "Abstand",
+      "SpacingUniform": "Gleichmäßig",
+      "SpacingUniformHint": "Alle Ereignisse im gleichen Abstand",
+      "SpacingTime": "Nach Zeit",
+      "SpacingTimeHint": "Der Abstand folgt der Zeit zwischen den Ereignissen (numerisches Datum). Sehr große Sprünge erscheinen als ≈",
+      "ZoomHint": "Zoom (Strg + Mausrad)",
+      "ZoomIn": "Vergrößern",
+      "ZoomOut": "Verkleinern",
+      "ZoomReset": "Zurück auf 100 %",
+      "FilterEras": "Epochen",
+      "FilterTags": "Schlagwörter",
+      "TimeBreak": "Großer Zeitsprung, verkürzt"
     },
     "Warn": {
       "GMOnly": "Nur der SL kann das tun.",
@@ -275,6 +287,16 @@
     "Date": {
       "DayMonthYear": "{day}. {month} {year}",
       "MonthYear": "{month} {year}"
+    },
+    "Calendaria": {
+      "Title": "An Calendaria senden",
+      "Button": "Calendaria",
+      "Hint": "Erstellt oder aktualisiert Calendaria-Notizen aus Ereignissen mit numerischem Datum",
+      "Confirm": "Die Ereignisse von „{name}“ an Calendaria senden? {ready} Ereignis(se) mit Jahr werden gesendet ({linked} bereits gesendete werden aktualisiert). {skipped} ohne Jahr bleiben außen vor. Verborgene Ereignisse und private Zeitleisten werden zu verborgenen Notizen.",
+      "Done": "Calendaria: {created} erstellt, {updated} aktualisiert, {skipped} ohne Datum, {failed} fehlgeschlagen.",
+      "Error": "Senden an Calendaria fehlgeschlagen. Sieh in der Konsole nach (F12).",
+      "Unavailable": "Calendaria ist in dieser Welt nicht aktiv.",
+      "NothingToSend": "Kein Ereignis dieser Zeitleiste hat ein Jahr."
     }
   }
 }

@@ -15,7 +15,10 @@ Zeitleisten für Kampagne und Welt. Halte Kriege, Katastrophen, Geburten und Sit
 - Zeige eine Zeitleiste allen Spielern gleichzeitig oder poste eine Ereigniskarte im Chat.
 - Verknüpfungen zu Journalen, Seiten, Akteuren, Gegenständen, Szenen und Tabellen.
 - JSON-Import/-Export und Migration aus Timeline Builder.
-- Oberfläche in sieben Sprachen.
+- Filter nach Epoche, Zoom (Strg + Mausrad) und Abstand nach Zeit.
+- Ein Klick sendet datierte Ereignisse an Calendaria.
+- Ziehe ein Journal in die Beschreibung, um einen Link zu erstellen.
+- Oberfläche in sieben Sprachen; jeder Benutzer wählt seine in den Moduleinstellungen (Language / Idioma / Язык).
 
 ## ⚙️ Kompatibilität
 
@@ -29,7 +32,7 @@ Foundry VTT V13 und V14 (13.341 bis 14.371), jedes Spielsystem.
 https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.json
 ```
 
-Manuelle Installation: Lade das [ZIP der 0.2.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.2.0/module.zip) herunter und entpacke es nach `Data/modules/arkhron-timeline`.
+Manuelle Installation: Lade das [ZIP der 0.3.0](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.3.0/module.zip) herunter und entpacke es nach `Data/modules/arkhron-timeline`.
 
 ## 🎮 Erste Schritte
 

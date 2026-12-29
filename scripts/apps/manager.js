@@ -13,6 +13,7 @@ import { TagManager } from "./tag-manager.js";
 import { EraManager } from "./era-manager.js";
 import { ImportExport } from "./import-export.js";
 import { postEventToChat } from "../chat.js";
+import { CalendariaBridge } from "../calendaria.js";
 
 const L = ArkhronApp.L;
 
@@ -38,6 +39,7 @@ export class TimelineManager extends ArkhronApp {
       importExport: () => new ImportExport().render({ force: true }),
       openViewer: TimelineManager.#onOpenViewer,
       broadcast: TimelineManager.#onBroadcast,
+      toCalendaria: TimelineManager.#onToCalendaria,
       addEvent: TimelineManager.#onAddEvent,
       editEvent: TimelineManager.#onEditEvent,
       insertAfter: TimelineManager.#onInsertAfter,
@@ -107,7 +109,8 @@ export class TimelineManager extends ArkhronApp {
       search: this.#search,
       manual: timeline?.sortMode !== "chronological",
       brokenEras: eraInfo.eras.filter(e => e.status === "incomplete").length,
-      hasTags: data.tags.length > 0
+      hasTags: data.tags.length > 0,
+      calendaria: CalendariaBridge.available
     };
   }
 
@@ -247,6 +250,25 @@ export class TimelineManager extends ArkhronApp {
       await Store.updateTimeline(tl.id, { visible: true });
     }
     game.modules.get(MODULE_ID).api.broadcast(tl.id);
+  }
+
+  static async #onToCalendaria() {
+    const tl = Store.timeline(this.#selectedId);
+    if (!tl || !CalendariaBridge.available) return ui.notifications.warn(L("ARKTL.Calendaria.Unavailable"));
+    const sum = CalendariaBridge.summary(tl.id);
+    if (!sum.ready) return ui.notifications.warn(L("ARKTL.Calendaria.NothingToSend"));
+    const ok = await ArkhronApp.confirm("ARKTL.Calendaria.Title", "ARKTL.Calendaria.Confirm", {
+      name: tl.name, ready: sum.ready, skipped: sum.skipped, linked: sum.linked
+    });
+    if (!ok) return;
+    try {
+      const r = await CalendariaBridge.exportTimeline(tl.id);
+      const msg = L("ARKTL.Calendaria.Done", r);
+      if (r.failed) ui.notifications.warn(msg); else ui.notifications.info(msg);
+    } catch (err) {
+      console.error(err);
+      ui.notifications.error(L("ARKTL.Calendaria.Error"));
+    }
   }
 
   static #onAddEvent() { this.#openEditor(); }

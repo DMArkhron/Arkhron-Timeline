@@ -15,7 +15,10 @@ Campaign and world timelines. Record wars, catastrophes, births and sessions wit
 - Show a timeline on every player's screen at once, or post an event card to chat.
 - Links to journals, pages, actors, items, scenes and tables.
 - JSON import/export and migration from Timeline Builder.
-- Interface in seven languages.
+- Era filters, zoom (Ctrl + wheel) and spacing by time.
+- One click sends dated events to Calendaria.
+- Drag a journal into the description to make a clickable link.
+- Interface in seven languages; each user picks one in the module settings (Language / Idioma / Язык).
 
 ## ⚙️ Compatibility
 
@@ -29,7 +32,7 @@ In Foundry, open **Add-on Modules → Install Module** and paste this URL into *
 https://github.com/DMArkhron/Arkhron-Timeline/releases/latest/download/module.json
 ```
 
-Manual installation: download the [0.2.0 ZIP](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.2.0/module.zip) and extract it to `Data/modules/arkhron-timeline`.
+Manual installation: download the [0.3.0 ZIP](https://github.com/DMArkhron/Arkhron-Timeline/releases/download/v0.3.0/module.zip) and extract it to `Data/modules/arkhron-timeline`.
 
 ## 🎮 First steps
 

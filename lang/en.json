@@ -106,7 +106,7 @@
       "SortDateHint": "Optional. Used for chronological order and when the date text is empty. Negative years are allowed.",
       "Description": "Description",
       "DescriptionPlaceholder": "What happened?",
-      "DescriptionHint": "Accepts Foundry links such as @UUID[...]{name}. A blank line separates paragraphs.",
+      "DescriptionHint": "To make a clickable link in the text, drag a Journal, Actor or Item here. If you select a word first, it becomes the link's name. A blank line separates paragraphs.",
       "Image": "Image or video",
       "ImagePath": "File path",
       "PickImage": "Pick file",
@@ -260,7 +260,19 @@
       "MysteryText": "The details of this event are still a mystery…",
       "Details": "Details",
       "NoEvents": "No events to show.",
-      "NothingVisible": "No timeline is available to you yet."
+      "NothingVisible": "No timeline is available to you yet.",
+      "Spacing": "Spacing",
+      "SpacingUniform": "Even",
+      "SpacingUniformHint": "All events at the same distance",
+      "SpacingTime": "By time",
+      "SpacingTimeHint": "Distance follows the time between events (uses the numeric date). Very large jumps show as ≈",
+      "ZoomHint": "Zoom (Ctrl + mouse wheel)",
+      "ZoomIn": "Zoom in",
+      "ZoomOut": "Zoom out",
+      "ZoomReset": "Back to 100%",
+      "FilterEras": "Eras",
+      "FilterTags": "Tags",
+      "TimeBreak": "Large time jump, shortened"
     },
     "Warn": {
       "GMOnly": "Only the GM can do that.",
@@ -275,6 +287,16 @@
     "Date": {
       "DayMonthYear": "{month} {day}, {year}",
       "MonthYear": "{month} {year}"
+    },
+    "Calendaria": {
+      "Title": "Send to Calendaria",
+      "Button": "Calendaria",
+      "Hint": "Creates or updates Calendaria notes from events that have a numeric date",
+      "Confirm": "Send the events of \"{name}\" to Calendaria? {ready} event(s) with a year will be sent ({linked} sent before will be updated). {skipped} without a year are left out. Hidden events and private timelines become hidden notes.",
+      "Done": "Calendaria: {created} created, {updated} updated, {skipped} without a date, {failed} failed.",
+      "Error": "Could not send to Calendaria. Check the console (F12).",
+      "Unavailable": "Calendaria is not active in this world.",
+      "NothingToSend": "No event in this timeline has a year filled in."
     }
   }
 }

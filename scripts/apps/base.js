@@ -44,6 +44,8 @@ export class ArkhronApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async confirm(titleKey, contentKey, data) {
+    const esc = foundry.utils.escapeHTML ?? (v => Handlebars.escapeExpression(v));
+    if (data) data = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, typeof v === "string" ? esc(v) : v]));
     return DialogV2.confirm({
       classes: ["arkhron-timeline", "arktl-dialog"],
       window: { title: ArkhronApp.L(titleKey) },

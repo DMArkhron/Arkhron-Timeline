@@ -133,6 +133,30 @@ export class EventEditor extends ArkhronApp {
       this.render();
     });
 
+    // Soltar um Diário, Ator etc. na descrição cria um link clicável no texto (@UUID[...]{nome}).
+    // Se houver texto selecionado, ele vira o nome do link.
+    const textarea = this.$("textarea[name=description]");
+    if (textarea) {
+      textarea.addEventListener("dragover", ev => { ev.preventDefault(); textarea.classList.add("arktl-over"); });
+      textarea.addEventListener("dragleave", () => textarea.classList.remove("arktl-over"));
+      textarea.addEventListener("drop", ev => {
+        textarea.classList.remove("arktl-over");
+        const data = Compat.getDragEventData(ev);
+        if (!data?.uuid) return; // texto comum: deixa o navegador soltar normalmente
+        ev.preventDefault();
+        ev.stopPropagation();
+        let name = "";
+        try { name = fromUuidSync(data.uuid)?.name ?? ""; } catch { name = ""; }
+        const start = textarea.selectionStart ?? textarea.value.length;
+        const end = textarea.selectionEnd ?? start;
+        const selected = textarea.value.slice(start, end).trim();
+        const label = (selected || name || "?").replace(/[{}\[\]]/g, "");
+        const link = `@UUID[${data.uuid}]{${label}}`;
+        textarea.setRangeText(link, start, end, "end");
+        textarea.focus();
+      });
+    }
+
     // Arrastar um Diário ou Página de Diário para vincular.
     const drop = this.$(".arktl-link-drop");
     if (drop) {
